@@ -156,6 +156,13 @@ main:focus{outline:none}
 .choice-hint{color:var(--muted);font-size:13.5px;margin-left:auto;font-variant-numeric:tabular-nums}
 
 .panel-actions{display:flex;flex-direction:column;gap:8px;margin-top:var(--space-5)}
+.select{
+  display:block;width:100%;height:42px;padding:0 10px;
+  border:1px solid var(--control-border);border-radius:var(--radius);
+  background:var(--surface);color:var(--text);font-size:15px;
+  cursor:pointer;text-overflow:ellipsis;
+}
+.select:hover{border-color:var(--text-2)}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -371,6 +378,11 @@ main:focus{outline:none}
         </fieldset>
 
         <fieldset class="field">
+          <legend>Вопросы</legend>
+          <select id="rangeSelect" class="select" aria-label="Диапазон вопросов"></select>
+        </fieldset>
+
+        <fieldset class="field">
           <legend>Порядок вопросов</legend>
           <div class="choices choices-row">
             <label class="choice">
@@ -491,9 +503,12 @@ main:focus{outline:none}
     mode: "test",
     order: "order",
     section: "all",
+    range: "all",
     current: null,
     refBuilt: false
   };
+
+  var RANGE_STEP = 20;
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -581,7 +596,33 @@ main:focus{outline:none}
         '<span class="choice-hint">' + s.count + "</span></label>";
     });
     $("sectionChoices").innerHTML = html;
+    fillRanges();
+    $("sectionChoices").addEventListener("change", fillRanges);
     refreshMistakes();
+  }
+
+  function sectionPool(sec) {
+    return Q.filter(function (q) { return sec === "all" || String(q.s) === sec; });
+  }
+
+  function fillRanges() {
+    var secEl = document.querySelector('input[name="section"]:checked');
+    var sec = secEl ? secEl.value : "all";
+    var pool = sectionPool(sec);
+    var html = '<option value="all">Все вопросы (' + pool.length + ")</option>";
+    for (var st = 1; st <= pool.length; st += RANGE_STEP) {
+      var en = Math.min(st + RANGE_STEP - 1, pool.length);
+      html += '<option value="' + st + "-" + en + '">' + st + "–" + en + "</option>";
+    }
+    $("rangeSelect").innerHTML = html;
+  }
+
+  function sliceRange(pool, range) {
+    if (!range || range === "all") return pool;
+    var p = range.split("-");
+    var from = Number(p[0]), to = Number(p[1]);
+    if (!from || !to) return pool;
+    return pool.slice(from - 1, to);
   }
 
   function shuffle(arr) {
@@ -598,9 +639,9 @@ main:focus{outline:none}
     var orderEl = document.querySelector('input[name="order"]:checked');
     state.section = secEl ? secEl.value : "all";
     state.order = orderEl ? orderEl.value : "order";
-    var list = Q.filter(function (q) {
-      return state.section === "all" || String(q.s) === state.section;
-    });
+    var rangeEl = $("rangeSelect");
+    state.range = rangeEl ? rangeEl.value : "all";
+    var list = sliceRange(sectionPool(state.section), state.range);
     if (state.order === "shuffle") list = shuffle(list);
     startSession(list, "test");
   });
@@ -775,9 +816,18 @@ main:focus{outline:none}
     } catch (e) {}
 
     var modeLabel = state.mode === "mistakes" ? "работа над ошибками" : "тестирование";
-    var secLabel = state.section === "all" || state.mode === "mistakes"
-      ? (state.mode === "mistakes" ? "Вопросы с ошибками" : "Все разделы")
-      : sectionTitle(Number(state.section));
+    var secLabel;
+    if (state.mode === "mistakes") {
+      secLabel = "Вопросы с ошибками";
+    } else {
+      secLabel = state.section === "all"
+        ? "Все разделы"
+        : "Раздел " + state.section + ". " + sectionTitle(Number(state.section));
+      if (state.range && state.range !== "all") {
+        var rr = state.range.split("-");
+        secLabel += ", вопросы " + rr[0] + "–" + rr[1];
+      }
+    }
 
     $("resMeta").textContent = "Результат · " + modeLabel + " · " + dateStr;
     $("resPct").textContent = pct + "%";

@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F8">
+<meta name="description" content="Тест по нормальной физиологии: физиология возбудимых тканей и центральной нервной системы. 370 вопросов с проверкой и справочником ответов.">
+<title>Тест — Нормальная физиология</title>
+<style>/* ============================================================
+   Нормальная физиология — тест
+   Токены: primitive -> semantic -> component
+   ============================================================ */
+:root{
+  /* primitive */
+  --c-ink-900:#14202B; --c-ink-700:#2A3946; --c-ink-500:#586874; --c-ink-400:#7C8A96;
+  --c-ink-200:#C9D3DB; --c-line:#D4DCE3;
+  --c-paper-0:#FFFFFF; --c-paper-50:#F3F5F7; --c-paper-100:#E9EEF2;
+  --c-blue-800:#163C61; --c-blue-700:#1F4E79; --c-blue-100:#D7E4F0; --c-blue-50:#EEF3F8;
+  --c-green-700:#1B6B45; --c-green-600:#238052; --c-green-50:#ECF5F0; --c-green-line:#B7D8C5;
+  --c-red-700:#9B2C2C; --c-red-50:#FAEFEF; --c-red-line:#E6C1C1;
+  --c-amber-700:#85560F; --c-amber-50:#FBF4E6;
+
+  /* semantic */
+  --bg:var(--c-paper-50);
+  --surface:var(--c-paper-0);
+  --text:var(--c-ink-900);
+  --text-2:var(--c-ink-700);
+  --muted:var(--c-ink-500);
+  --border:var(--c-line);
+  --border-strong:var(--c-ink-200);
+  --accent:var(--c-blue-700);
+  --accent-dark:var(--c-blue-800);
+  --accent-soft:var(--c-blue-50);
+  --accent-line:var(--c-blue-100);
+  --success:var(--c-green-700);
+  --success-bg:var(--c-green-50);
+  --success-line:var(--c-green-line);
+  --danger:var(--c-red-700);
+  --danger-bg:var(--c-red-50);
+  --danger-line:var(--c-red-line);
+
+  /* component */
+  --radius:3px;
+  --btn-bg:var(--accent);
+  --btn-bg-hover:var(--accent-dark);
+  --btn-fg:#FFFFFF;
+  --btn-ghost-border:var(--border-strong);
+  --control-border:var(--border-strong);
+  --font-serif:Georgia,"Times New Roman",serif;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px;
+  --maxw:920px;
+}
+
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (pointer:fine){html{overscroll-behavior:none}}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.55 var(--font-sans);
+  touch-action:manipulation;
+  padding-bottom:var(--space-8);
+}
+h1,h2,h3,p,dl,dd,dt,ul{margin:0;padding:0}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--space-5)}
+main:focus{outline:none}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{
+  position:absolute;left:var(--space-4);top:var(--space-2);z-index:100;
+  transform:translateY(-200%);background:var(--surface);border:1px solid var(--accent);
+  border-radius:var(--radius);padding:8px 12px;font-weight:600;text-decoration:none;
+}
+.skip:focus-visible{transform:none;outline:2px solid var(--accent);outline-offset:2px}
+
+:where(a,button,input,select,[tabindex]):focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+
+/* ---------------------------------------------------------- шапка */
+.masthead{
+  background:var(--surface);border-top:3px solid var(--accent);
+  border-bottom:1px solid var(--border);
+}
+.masthead-in{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);
+  padding-top:var(--space-4);padding-bottom:var(--space-4);
+}
+.brand{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  background:none;border:0;padding:0;cursor:pointer;text-align:left;
+}
+.brand-title{font-family:var(--font-serif);font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.brand-sub{font-size:12.5px;color:var(--muted)}
+.tabs{display:flex;gap:var(--space-5)}
+.tab{
+  background:none;border:0;padding:6px 0 5px;cursor:pointer;
+  font-size:14.5px;font-weight:600;color:var(--muted);
+  border-bottom:2px solid transparent;
+}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
+
+/* ---------------------------------------------------------- общее */
+.view{padding-top:var(--space-6);padding-bottom:var(--space-5)}
+.doc-label{font-size:13px;color:var(--muted);margin-bottom:6px}
+.lede{max-width:60ch;color:var(--text-2);font-size:16px;line-height:1.6}
+
+/* ---------------------------------------------------------- главная */
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:var(--space-7);align-items:start}
+.home-lead{padding-top:var(--space-2)}
+.home-lead h1{
+  font-family:var(--font-serif);font-weight:700;font-size:clamp(30px,4.6vw,46px);
+  line-height:1.08;letter-spacing:-.015em;margin-bottom:var(--space-4);text-wrap:balance;
+}
+.home-lead .lede{margin-bottom:var(--space-5)}
+.facts{display:flex;gap:var(--space-5);border-top:1px solid var(--border);padding-top:var(--space-4)}
+.facts dt{font-size:12.5px;color:var(--muted);margin-bottom:2px}
+.facts dd{font-family:var(--font-serif);font-size:22px;line-height:1.2}
+
+.panel{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:var(--space-5);
+}
+.panel h2{font-family:var(--font-serif);font-size:20px;font-weight:700;margin-bottom:var(--space-4)}
+.field{border:0;margin:0 0 var(--space-4);padding:0}
+.field legend{font-size:13px;color:var(--muted);margin-bottom:8px;padding:0}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choices-row{flex-direction:row;flex-wrap:wrap;gap:8px 18px}
+.choice{
+  display:flex;align-items:center;gap:10px;position:relative;cursor:pointer;
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:10px 12px;background:var(--surface);
+}
+.choices-row .choice{border-color:transparent;padding:4px 2px;background:none}
+.choice:hover{border-color:var(--border-strong)}
+.choices-row .choice:hover{border-color:transparent}
+.choice input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.choice-mark{
+  flex:0 0 auto;width:16px;height:16px;border-radius:50%;
+  border:1.5px solid var(--control-border);position:relative;background:var(--surface);
+}
+.choice input:checked + .choice-mark{border-color:var(--accent)}
+.choice input:checked + .choice-mark::after{
+  content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent);
+}
+.choice input:focus-visible + .choice-mark{outline:2px solid var(--accent);outline-offset:2px}
+.choice:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.choices-row .choice:has(input:checked){background:none;border-color:transparent}
+.choice-text{font-size:15px}
+.choice-hint{color:var(--muted);font-size:13.5px;margin-left:auto;font-variant-numeric:tabular-nums}
+
+.panel-actions{display:flex;flex-direction:column;gap:8px;margin-top:var(--space-5)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 18px;border-radius:var(--radius);cursor:pointer;
+  font-size:15px;font-weight:600;line-height:1.2;
+  border:1px solid var(--btn-ghost-border);background:var(--surface);color:var(--text);
+  text-decoration:none;
+}
+.btn:hover{border-color:var(--border-strong)}
+.btn.primary{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
+.btn.primary:hover{background:var(--btn-bg-hover);border-color:var(--btn-bg-hover)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn .count{
+  display:inline-block;min-width:22px;padding:1px 6px;border-radius:10px;
+  background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-variant-numeric:tabular-nums;
+}
+.btn.primary .count{background:rgba(255,255,255,.2);color:#fff}
+
+/* ---------------------------------------------------------- вопрос */
+.sheet{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:var(--space-5) var(--space-6) var(--space-5);
+}
+.quiz-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-4);flex-wrap:wrap}
+.quiz-top .doc-label{margin:0}
+.quiz-status{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress{height:3px;background:var(--c-paper-100);margin:10px 0 var(--space-5);overflow:hidden}
+.progress .fill{height:100%;width:0;background:var(--accent);transition:width .18s ease}
+.q-title{
+  font-family:var(--font-serif);font-weight:700;font-size:clamp(20px,2.6vw,26px);
+  line-height:1.32;letter-spacing:-.005em;margin-bottom:var(--space-5);text-wrap:pretty;
+}
+.q-title:focus{outline:none}
+.options{display:flex;flex-direction:column}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;position:relative;cursor:pointer;
+  padding:12px 12px 12px 14px;border-top:1px solid var(--border);
+  border-left:3px solid transparent;user-select:none;
+}
+.opt:last-child{border-bottom:1px solid var(--border)}
+.opt:hover{background:var(--c-paper-50)}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.opt-mark{
+  flex:0 0 auto;position:relative;width:17px;height:17px;margin-top:3px;
+  border-radius:50%;border:1.5px solid var(--control-border);background:var(--surface);
+}
+.opt input:checked + .opt-mark{border-color:var(--accent)}
+.opt input:checked + .opt-mark::after{
+  content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent);
+}
+.opt input:focus-visible + .opt-mark{outline:2px solid var(--accent);outline-offset:2px}
+.opt:has(input:checked){background:var(--accent-soft);border-left-color:var(--accent)}
+.opt-letter{flex:0 0 auto;min-width:14px;color:var(--muted);font-family:var(--font-serif);font-size:15px;line-height:1.5}
+.opt-text{min-width:0;font-size:15.5px;line-height:1.5}
+
+.options.is-judged .opt{cursor:default}
+.options.is-judged .opt:hover{background:none}
+.options.is-judged .opt:has(input:checked){background:none;border-left-color:transparent}
+.opt.is-correct{background:var(--success-bg);border-left-color:var(--success)}
+.opt.is-correct .opt-letter{color:var(--success)}
+.opt.is-correct .opt-text{font-weight:600}
+.options.is-judged .opt.is-correct:hover{background:var(--success-bg)}
+.opt.is-wrong{background:var(--danger-bg);border-left-color:var(--danger)}
+.opt.is-wrong .opt-letter{color:var(--danger)}
+.opt.is-wrong .opt-text{text-decoration:line-through;text-decoration-color:var(--danger)}
+.options.is-judged .opt.is-wrong:hover{background:var(--danger-bg)}
+.opt.is-correct::after{
+  content:"✓";margin-left:auto;padding-left:10px;color:var(--success);font-weight:700;flex:0 0 auto;
+}
+.opt.is-wrong::after{
+  content:"✕";margin-left:auto;padding-left:10px;color:var(--danger);font-weight:700;flex:0 0 auto;
+}
+
+.feedback{display:none;margin-top:var(--space-4);padding:11px 14px;border-left:3px solid var(--border);font-size:14.5px;line-height:1.5}
+.feedback.show{display:block}
+.feedback.ok{background:var(--success-bg);border-left-color:var(--success);color:var(--c-green-700)}
+.feedback.err{background:var(--danger-bg);border-left-color:var(--danger);color:var(--danger)}
+.feedback strong{font-weight:700}
+
+.quiz-actions{display:flex;justify-content:space-between;gap:var(--space-3);margin-top:var(--space-5);flex-wrap:wrap}
+
+/* ---------------------------------------------------------- результат */
+.result-sheet .doc-label{margin-bottom:4px}
+.res-title{font-family:var(--font-serif);font-size:clamp(26px,3.6vw,34px);line-height:1.15;margin-bottom:var(--space-4)}
+.result-head{
+  display:flex;align-items:baseline;gap:var(--space-4);flex-wrap:wrap;
+  padding-bottom:var(--space-4);margin-bottom:var(--space-2);border-bottom:1px solid var(--border);
+}
+.result-pct{font-family:var(--font-serif);font-size:44px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.result-line{color:var(--text-2);font-size:15px}
+.protocol{width:100%;border-collapse:collapse;margin-bottom:var(--space-5)}
+.protocol td{padding:9px 0;border-bottom:1px solid var(--border);font-size:15px;vertical-align:baseline}
+.protocol td:first-child{color:var(--muted);width:45%}
+.protocol td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.result-actions{display:flex;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-5)}
+.wrong-block:empty{display:none}
+.wrong-block h2{font-family:var(--font-serif);font-size:20px;margin-bottom:var(--space-3)}
+.wrong-list{list-style:none;display:flex;flex-direction:column;gap:var(--space-3)}
+.wrong-item{border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-4);background:var(--c-paper-50)}
+.wrong-item .doc-label{margin-bottom:4px}
+.wrong-item h3{font-family:var(--font-serif);font-size:17px;line-height:1.35;margin-bottom:8px}
+.wrong-item p{font-size:14.5px;line-height:1.5}
+.wrong-item .ans-bad{color:var(--danger)}
+.wrong-item .ans-ok{color:var(--success);font-weight:600}
+
+/* ---------------------------------------------------------- ответы */
+.ref-head{margin-bottom:var(--space-5)}
+.ref-head h1{font-family:var(--font-serif);font-size:clamp(28px,4vw,38px);line-height:1.1;margin-bottom:8px}
+.ref-controls{
+  display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--space-4);
+  padding:var(--space-4) 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  margin-bottom:var(--space-4);
+}
+.field-inline{display:flex;flex-direction:column;gap:5px}
+.field-inline label{font-size:13px;color:var(--muted)}
+.field-inline input,.field-inline select{
+  height:38px;border:1px solid var(--border-strong);border-radius:var(--radius);
+  background:var(--surface);padding:0 10px;font-size:14.5px;
+}
+.field-inline input{width:min(360px,72vw)}
+.field-inline select{width:280px;max-width:100%;text-overflow:ellipsis}
+.ref-count{margin-left:auto;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;padding-bottom:9px}
+.ref-list{display:flex;flex-direction:column}
+.ref-item{
+  padding:var(--space-4) 0;border-bottom:1px solid var(--border);
+  content-visibility:auto;contain-intrinsic-size:auto 170px;
+}
+.ref-item[hidden]{display:none}
+.ref-num{font-size:12.5px;color:var(--muted);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.ref-item h2{font-family:var(--font-serif);font-size:18px;font-weight:700;line-height:1.35;margin-bottom:8px}
+.ref-opts{list-style:none;display:flex;flex-direction:column;gap:4px}
+.ref-opts li{display:flex;gap:8px;font-size:14.5px;line-height:1.5;padding:3px 8px 3px 0;color:var(--text-2)}
+.ref-opts li.ok{
+  color:var(--success);font-weight:600;background:var(--success-bg);
+  border-left:3px solid var(--success);padding:4px 10px;margin-left:-3px;
+}
+.ref-opts .tick{flex:0 0 auto;font-weight:700}
+.ref-empty{padding:var(--space-6) 0;color:var(--muted);font-size:15px}
+
+/* ---------------------------------------------------------- адаптив */
+@media (max-width:820px){
+  .home-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
+  .home-lead{padding-top:0}
+  .sheet{padding:var(--space-4) var(--space-4)}
+  .wrap{padding:0 var(--space-4)}
+}
+@media (max-width:560px){
+  .masthead-in{flex-wrap:wrap;gap:10px;padding-top:12px;padding-bottom:10px}
+  .brand-sub{display:none}
+  .tabs{gap:20px}
+  .view{padding-top:var(--space-5)}
+  .facts{gap:var(--space-4)}
+  .opt{padding:11px 8px 11px 10px}
+  .opt-text{font-size:15px}
+  .quiz-actions{flex-direction:column-reverse}
+  .quiz-actions .btn{width:100%}
+  .result-actions .btn{width:100%}
+  .result-actions{flex-direction:column}
+  .ref-controls{gap:var(--space-3)}
+  .field-inline input{width:100%}
+  .field-inline{width:100%}
+  .field-inline select{width:100%}
+  .ref-count{margin-left:0;padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+@media print{
+  body{background:#fff;padding-bottom:0}
+  .masthead,.skip,.quiz-actions,.result-actions,.ref-controls{display:none!important}
+  .sheet,.panel{border:0}
+}
+</style>
+</head>
+<body data-view="home">
+<a class="skip" href="#app">Перейти к содержимому</a>
+
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <button class="brand" type="button" id="brandHome" aria-label="На главную">
+      <span class="brand-title">Нормальная физиология</span>
+      <span class="brand-sub">учебный сборник тестов</span>
+    </button>
+    <nav class="tabs" role="tablist" aria-label="Режим">
+      <button class="tab" type="button" role="tab" id="tab-test" data-nav="test" aria-selected="true" aria-controls="app">Тестирование</button>
+      <button class="tab" type="button" role="tab" id="tab-ref" data-nav="reference" aria-selected="false" aria-controls="app" tabindex="-1">Ответы</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="wrap" tabindex="-1">
+
+  <!-- ГЛАВНАЯ -->
+  <section id="view-home" class="view" aria-labelledby="home-title">
+    <div class="home-grid">
+      <div class="home-lead">
+        <h1 id="home-title">Нормальная физиология</h1>
+        <p class="lede">Два раздела: физиология возбудимых тканей и физиология центральной нервной системы. В каждом вопросе один верный ответ — выберите его и сразу увидите результат.</p>
+        <dl class="facts">
+          <div><dt>Разделов</dt><dd>2</dd></div>
+          <div><dt>Вопросов</dt><dd>370</dd></div>
+          <div><dt>Верных ответов</dt><dd>один</dd></div>
+        </dl>
+      </div>
+
+      <div class="panel" id="startForm" role="group" aria-labelledby="params-title">
+        <h2 id="params-title">Параметры тестирования</h2>
+
+        <fieldset class="field">
+          <legend>Раздел</legend>
+          <div class="choices" id="sectionChoices"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Порядок вопросов</legend>
+          <div class="choices choices-row">
+            <label class="choice">
+              <input type="radio" name="order" value="order" checked>
+              <span class="choice-mark" aria-hidden="true"></span>
+              <span class="choice-text">По порядку</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="order" value="shuffle">
+              <span class="choice-mark" aria-hidden="true"></span>
+              <span class="choice-text">Перемешать</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="panel-actions">
+          <button class="btn primary" type="button" id="startBtn">Начать тестирование</button>
+          <button class="btn ghost" type="button" id="mistakesBtn" hidden>Работа над ошибками <span class="count" id="mistakesCount">0</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВОПРОС -->
+  <section id="view-quiz" class="view" hidden aria-labelledby="q-title">
+    <div class="sheet">
+      <div class="quiz-top">
+        <p class="doc-label" id="quizMeta">Раздел 1 · Вопрос 1</p>
+        <p class="quiz-status" id="quizStatus">Вопрос 1 из 1</p>
+      </div>
+      <div class="progress" aria-hidden="true"><div class="fill" id="qFill"></div></div>
+
+      <div id="answerForm" role="group" aria-labelledby="q-title">
+        <h1 id="q-title" class="q-title" tabindex="-1"></h1>
+        <div id="options" class="options" role="radiogroup" aria-labelledby="q-title"></div>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        <div class="quiz-actions">
+          <button type="button" class="btn ghost" id="quitBtn">Прервать</button>
+          <button type="button" class="btn primary" id="answerBtn" disabled>Ответить</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- РЕЗУЛЬТАТ -->
+  <section id="view-result" class="view" hidden aria-labelledby="res-title">
+    <div class="sheet result-sheet">
+      <p class="doc-label" id="resMeta">Результат тестирования</p>
+      <h1 id="res-title" class="res-title">Результат</h1>
+      <div class="result-head">
+        <p class="result-pct" id="resPct">0%</p>
+        <p class="result-line" id="resLine"></p>
+      </div>
+      <table class="protocol" id="resTable">
+        <caption class="sr-only">Итоги тестирования</caption>
+        <tbody></tbody>
+      </table>
+      <div class="result-actions">
+        <button class="btn primary" type="button" id="retryBtn">Пройти ещё раз</button>
+        <button class="btn ghost" type="button" id="resMistakesBtn" hidden>Работа над ошибками</button>
+        <button class="btn ghost" type="button" id="resHomeBtn">К началу</button>
+      </div>
+      <div id="resWrong" class="wrong-block"></div>
+    </div>
+  </section>
+
+  <!-- ОТВЕТЫ -->
+  <section id="view-reference" class="view" hidden aria-labelledby="ref-title">
+    <div class="ref-head">
+      <p class="doc-label">Справочник</p>
+      <h1 id="ref-title">Ответы</h1>
+      <p class="lede">Все вопросы сборника с верными вариантами. Используйте для проверки и разбора ошибок.</p>
+    </div>
+    <div class="ref-controls">
+      <div class="field-inline">
+        <label for="refSearch">Поиск</label>
+        <input type="search" id="refSearch" placeholder="Слово или фраза в вопросе или варианте…" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field-inline">
+        <label for="refSection">Раздел</label>
+        <select id="refSection"></select>
+      </div>
+      <p class="ref-count" id="refCount" role="status" aria-live="polite">Показано 370 из 370</p>
+    </div>
+    <div id="refList" class="ref-list"></div>
+  </section>
+
+</main>
+
+<script>window.__DATA__={"sections":[{"id":1,"title":"Физиология возбудимых тканей","count":167},{"id":2,"title":"Физиология центральной нервной системы","count":203}],"questions":[{"i":"1-1","s":1,"n":1,"q":"Ткани, способные отвечать на действие раздражителя активной физиологической реакцией, называются ...","o":[["релаксирующими;",0],["сократимыми;",0],["возбудимыми;",1],["проводимыми.",0]]},{"i":"1-2","s":1,"n":2,"q":"К возбудимым тканям относятся ...","o":[["покровный эпителий, мышечная, железистая;",0],["соединительная, нервная, мышечная;",0],["костная, нервная, мышечная;",0],["нервная, мышечная, железистая.",1]]},{"i":"1-3","s":1,"n":3,"q":"Порог раздражения ткани является критерием ее ...","o":[["возбуждения;",0],["возбудимости;",1],["торможения;",0],["лабильности.",0]]},{"i":"1-4","s":1,"n":4,"q":"Минимальная сила раздражителя, способная вызвать возбуждение, называется ...","o":[["подпороговой;",0],["сверхпороговой;",0],["пороговой;",1],["субмаксимальной.",0]]},{"i":"1-5","s":1,"n":5,"q":"Клеточная мембрана ...","o":[["полностью состоит из молекул белка;",0],["свободнопроницаема для белков, но не для электролитов;",0],["в состоянии покоя хорошо проницаема для ионов калия;",1],["в состоянии покоя хорошо проницаема для ионов натрия;",0],["все ответы правильные.",0]]},{"i":"1-6","s":1,"n":6,"q":"В чем заключается сущность жидко-мозаичной модели строения мембран?","o":[["мембрана состоит из билипидного и среднего белкового слоев;",0],["мембрана состоит из билипидного слоя и вмонтированных отдельных белковых молекул;",0],["мембрана образована белковым скелетом, полости которого заполнены билипидным слоем;",1],["мембрана состоит из равномерно распределенных белковых и липидных молекул.",0]]},{"i":"1-7","s":1,"n":7,"q":"Механизм движения ионов через мембрану по градиенту концентрации, не требующий затраты энергии, называется ...","o":[["пассивным транспортом;",1],["пиноцитозом;",0],["эндоцитозом;",0],["активным транспортом.",0]]},{"i":"1-8","s":1,"n":8,"q":"Механизм движения ионов через мембрану против концентрационного градиента, требующий затраты энергии, называется ...","o":[["пиноцитозом;",0],["эндоцитозом;",0],["активным транспортом;",1],["пассивным транспортом.",0]]},{"i":"1-9","s":1,"n":9,"q":"Какой процесс описывает закон Фика?","o":[["активный транспорт;",0],["облегченную диффузию;",0],["простую пассивную диффузию;",1],["сопряженный транспорт;",0],["конвекцию.",0]]},{"i":"1-10","s":1,"n":10,"q":"Какой вид переноса ионов через биологические мембраны осуществляется по градиенту концентрации с помощью переносчика?","o":[["активный транспорт;",0],["пассивная диффузия;",0],["облегченная диффузия;",1],["осмос;",0],["фильтрация.",0]]},{"i":"1-11","s":1,"n":11,"q":"Энергозависимый механизм, обеспечивающий выведение из клетки ионов натрия и поступление в нее ионов калия, называется ...","o":[["натрий-калиевым селективным каналом;",0],["облегченной диффузией;",0],["осмосом;",0],["натрий-калиевым насосом.",1]]},{"i":"1-12","s":1,"n":12,"q":"Молекулярный механизм, обеспечивающий избирательный транспорт ионов через мембрану, с затратой энергии АТФ, называется ...","o":[["ионным насосом;",1],["специфическим ионным каналом;",0],["неспецифическим ионным каналом;",0],["каналом утечки.",0]]},{"i":"1-13","s":1,"n":13,"q":"Натрий-калиевый насос перемещает ионы Na⁺ и K⁺ через мембрану клетки ...","o":[["по их концентрационным градиентам;",0],["независимо от их концентрационных градиентов;",0],["против их концентрационных градиентов;",1],["по осмотическому градиенту.",0]]},{"i":"1-14","s":1,"n":14,"q":"Асимметричность работы Na⁺/K⁺-насоса заключается в том, что осуществляется перенос ...","o":[["3 ионов Na⁺ из клетки и 2 ионов K⁺ внутрь;",1],["2 ионов Na⁺ из клетки и 3 ионов K⁺ внутрь;",0],["1 иона Na⁺ из клетки и 3 ионов K⁺ внутрь;",0],["3 ионов Na⁺ из клетки и 1 иона K⁺ внутрь.",0]]},{"i":"1-15","s":1,"n":15,"q":"В чем суть первого опыта Гальвани?","o":[["сокращение мышцы при набрасывании на нее нерва, иннервирующего данную мышцу;",0],["сокращение мышцы при воздействии на нее химических агентов;",0],["сокращение нервно-мышечного препарата при действии биметаллическим пинцетом (Fe/Cu) на седалищный нерв;",1],["демонстрирует утомление нервно-мышечного препарата при длительном сокращении;",0],["сокращение икроножной мышцы лягушки при касании бранш пинцета седалищного нерва.",0]]},{"i":"1-16","s":1,"n":16,"q":"В чем суть второго опыта Гальвани?","o":[["сокращение икроножной мышцы лягушки при действии биметаллического пинцета на седалищный нерв;",0],["сокращение икроножной мышцы при набрасывании седалищного нерва на границу поврежденного и неповрежденного участка мышцы;",1],["сокращение икроножной мышцы лягушки при воздействии на нее химических агентов;",0],["демонстрирует утомление нервно-мышечного препарата при длительном сокращении.",0]]},{"i":"1-17","s":1,"n":17,"q":"Разность потенциалов между цитоплазмой и окружающей клетку средой называется ...","o":[["потенциалом действия;",0],["локальным ответом;",0],["мембранным потенциалом;",1],["реверсией.",0]]},{"i":"1-18","s":1,"n":18,"q":"На действие какого по силе раздражителя в возбудимой ткани возникает только локальный ответ?","o":[["порогового;",0],["надпорогового;",0],["подпорогового;",1],["все ответы правильные.",0]]},{"i":"1-19","s":1,"n":19,"q":"Что такое порог деполяризации?","o":[["потенциал мембраны клетки, при котором открываются потенциалзависимые калиевые каналы;",0],["уровень потенциала клетки, при котором снижается проницаемость мембраны клетки для ионов натрия;",0],["разница между потенциалом покоя и величиной критического уровня деполяризации.",1]]},{"i":"1-20","s":1,"n":20,"q":"Уменьшение возбудимости ткани при действии медленно нарастающего раздражителя называется ...","o":[["лабильностью;",0],["функциональной мобильностью;",0],["гиперполяризацией;",0],["аккомодацией;",1],["деполяризацией.",0]]},{"i":"1-21","s":1,"n":21,"q":"В основе аккомодации лежат процессы ...","o":[["повышения натриевой проницаемости;",0],["понижения калиевой проницаемости;",0],["инактивации натриевой и повышения калиевой проницаемости мембраны;",1],["инактивации калиевой и повышения натриевой проницаемости.",0]]},{"i":"1-22","s":1,"n":22,"q":"Какими механизмами в соответствии с мембранно-ионной теорией возбуждения обусловлен генез биопотенциалов в клетках возбудимых тканей?","o":[["градиентом концентраций ионов Na⁺, K⁺, Ca²⁺, Cl⁻ внутри и вне клетки; одинаковой проницаемостью для них клеточной мембраны, работой Ca²⁺-насоса;",0],["градиентом концентраций органических ионов внутри и вне клетки; селективной проницаемостью для них клеточной мембраны, Na⁺/K⁺-насосом;",0],["градиентом концентраций ионов Na⁺, K⁺, Ca²⁺, Cl⁻ внутри и вне клетки; селективной проницаемостью для них клеточной мембраны; Na⁺/K⁺-насосом;",1],["градиентом концентраций ионов K⁺, Ca²⁺, Cl⁻ внутри и вне клетки; селективной проницаемостью для них клеточной мембраны; Na⁺/K⁺-насосом.",0]]},{"i":"1-23","s":1,"n":23,"q":"Что описывает уравнение Нернста?","o":[["величину мембранной проницаемости;",0],["генез потенциала действия;",0],["величину мембранного потенциала;",1],["активный транспорт с помощью специализированных структур.",0]]},{"i":"1-24","s":1,"n":24,"q":"К чему ведет блокада транспортной АТФазы клеточных мембран?","o":[["к уменьшению потенциала покоя;",0],["к потере клеткой ионов K⁺;",0],["уменьшению скорости проведения потенциала действия;",0],["снижению возбудимости;",0],["все ответы правильные.",1]]},{"i":"1-25","s":1,"n":25,"q":"Потенциал покоя клетки станет менее отрицательным ...","o":[["при снижении активности натрий-калиевого насоса;",0],["большей проницаемости клеточной мембраны для ионов Na⁺;",0],["при повышении концентрации ионов K⁺ вне клетки;",0],["все ответы правильные.",1]]},{"i":"1-26","s":1,"n":26,"q":"При каком условии потенциал покоя соответствовал бы равновесному калиевому потенциалу?","o":[["проницаемости мембраны для ионов K⁺, Na⁺, Cl⁻, Ca²⁺;",0],["непроницаемости мембраны для всех ионов;",0],["проницаемости мембраны только для ионов K⁺;",1],["проницаемости мембраны только для ионов Ca²⁺.",0]]},{"i":"1-27","s":1,"n":27,"q":"Почему величина потенциала покоя нервного волокна менее отрицательна, чем величина равновесного калиевого потенциала, рассчитанная по формуле Нернста?","o":[["покоящаяся мембрана в одинаковой степени проницаема для K⁺ и Na⁺;",0],["покоящаяся мембрана проницаема исключительно для Cl⁻;",0],["покоящаяся мембрана проницаема не только для K⁺, но частично для Na⁺ и некоторых других ионов;",1],["покоящаяся мембрана непроницаема для ионов.",0]]},{"i":"1-28","s":1,"n":28,"q":"В цитоплазме клеток возбудимых тканей в состоянии покоя, по сравнению с окружающей средой, выше концентрация ионов ...","o":[["калия;",1],["хлора;",0],["натрия;",0],["кальция.",0]]},{"i":"1-29","s":1,"n":29,"q":"Фаза быстрой деполяризации потенциала действия начинается, когда ...","o":[["увеличивается проницаемость мембраны для K⁺;",0],["резко снижается проницаемость мембраны для ионов Na⁺;",0],["деполяризация достигает ее критического уровня;",1],["все ответы правильные.",0]]},{"i":"1-30","s":1,"n":30,"q":"Возникновение потенциала действия ...","o":[["связано с выходом ионов калия из клетки;",0],["обусловлено увеличением проницаемости мембраны клетки для ионов натрия;",1],["не связано с изменением проницаемости мембраны для ионов натрия и калия.",0]]},{"i":"1-31","s":1,"n":31,"q":"Что такое критический уровень деполяризации?","o":[["разница между величиной критического уровня и потенциалом покоя;",0],["мембранный потенциал, при котором увеличивается проницаемость мембраны для ионов калия;",0],["мембранный потенциал, при котором открывается большинство потенциал-зависимых натриевых каналов;",1],["мембранный потенциал, при котором закрываются потенциал-зависимые натриевые каналы.",0]]},{"i":"1-32","s":1,"n":32,"q":"Что происходит в процессе деполяризации клеточной мембраны с ее зарядом?","o":[["увеличение отрицательного заряда внутренней поверхности мембраны;",0],["уравновешивание зарядов обеих поверхностей мембраны;",0],["увеличение положительного заряда наружной поверхности мембраны;",0],["уменьшение отрицательного заряда с ее внутренней поверхности.",1]]},{"i":"1-33","s":1,"n":33,"q":"Какие «ворота» имеют натриевые каналы?","o":[["медленные активационные;",0],["быстрые инактивационные;",0],["быстрые активационные и медленные инактивационные;",1],["медленные активационные и быстрые инактивационные.",0]]},{"i":"1-34","s":1,"n":34,"q":"Уменьшение абсолютной величины мембранного потенциала называется ...","o":[["гиперполяризацией;",0],["реполяризацией;",0],["экзальтацией;",0],["деполяризацией.",1]]},{"i":"1-35","s":1,"n":35,"q":"Увеличение абсолютной величины мембранного потенциала называется ...","o":[["деполяризацией;",0],["реполяризацией;",0],["гиперполяризацией;",1],["экзальтацией.",0]]},{"i":"1-36","s":1,"n":36,"q":"Фрагмент потенциала действия, во время которого внутреннее содержимое клетки приобретает положительный заряд по отношению к окружающей среде, называется ...","o":[["деполяризацией;",0],["овершутом;",1],["гиперполяризацией;",0],["реполяризацией;",0],["экзальтацией.",0]]},{"i":"1-37","s":1,"n":37,"q":"В фазу деполяризации потенциала действия увеличивается проницаемость мембраны в основном для ионов ...","o":[["калия;",0],["магния;",0],["натрия;",1],["хлора;",0],["все ответы правильные.",0]]},{"i":"1-38","s":1,"n":38,"q":"Фаза реполяризации потенциала действия в основном обусловлена повышением проницаемости мембраны для ионов ...","o":[["кальция;",0],["хлора;",0],["натрия;",0],["калия;",1],["все ответы правильные.",0]]},{"i":"1-39","s":1,"n":39,"q":"Закономерность, согласно которой при увеличении силы раздражителя ответная реакция возрастает, называется ...","o":[["законом «всё или ничего»;",0],["катодической депрессией;",0],["законом «силы»;",1],["физиологическим электротоном;",0],["аккомодацией.",0]]},{"i":"1-40","s":1,"n":40,"q":"Закономерность, согласно которой с увеличением силы сверхпорогового раздражителя ответная реакция остается неизменной, называется ...","o":[["законом «силы»;",0],["законом «всё или ничего»;",1],["катодической депрессией;",0],["физиологическим электротоном;",0],["аккомодацией.",0]]},{"i":"1-41","s":1,"n":41,"q":"В каком из вариантов приведена правильная последовательность фаз потенциала действия?","o":[["местная деполяризация → быстрая деполяризация → быстрая реполяризация → следовая гиперполяризация → следовая деполяризация;",0],["местная деполяризация → быстрая деполяризация → быстрая реполяризация → следовая деполяризация → следовая гиперполяризация;",1],["быстрая деполяризация → следовая деполяризация → местная деполяризация → быстрая реполяризация → следовая гиперполяризация.",0]]},{"i":"1-42","s":1,"n":42,"q":"В каком из вариантов приведена правильная последовательность фаз изменения возбудимости в процессе возбуждения?","o":[["повышенная возбудимость → абсолютная рефрактерность → относительная рефрактерность → субнормальная возбудимость → супернормальная возбудимость;",0],["повышенная возбудимость → относительная рефрактерность → абсолютная рефрактерность → субнормальная возбудимость → супернормальная возбудимость;",0],["повышенная возбудимость → абсолютная рефрактерность → относительная рефрактерность → супернормальная возбудимость → субнормальная возбудимость.",1]]},{"i":"1-43","s":1,"n":43,"q":"Какой фазе возбудимости соответствует следовая деполяризация потенциала действия?","o":[["абсолютной рефрактерности;",0],["субнормальной возбудимости;",0],["супернормальной возбудимости;",1],["относительной рефрактерности;",0],["повышенной возбудимости.",0]]},{"i":"1-44","s":1,"n":44,"q":"Что следует понимать под термином «абсолютная рефрактерность»?","o":[["постепенное повышение возбудимости;",0],["понижение возбудимости в период следовой гиперполяризации;",0],["состояние полной невозбудимости;",1],["состояние гипервозбудимости.",0]]},{"i":"1-45","s":1,"n":45,"q":"В какую фазу потенциала действия в ткани развивается относительная рефрактерность?","o":[["деполяризации;",0],["гиперполяризационного следового потенциала;",0],["реполяризации;",1],["деполяризационного следового потенциала.",0]]},{"i":"1-46","s":1,"n":46,"q":"Фазе относительной рефрактерности соответствует ...","o":[["полная реактивация натриевых каналов;",0],["инактивация калиевой проводимости;",0],["постепенный выход натриевых каналов из состоянии инактивации;",1],["полная инактивация натриевых каналов.",0]]},{"i":"1-47","s":1,"n":47,"q":"Какой вид возбудимости соответствует фазе быстрой деполяризации потенциала действия?","o":[["супернормальная возбудимость;",0],["субнормальная возбудимость;",0],["абсолютная рефрактерность;",1],["относительная рефрактерность;",0],["повышенная возбудимость.",0]]},{"i":"1-48","s":1,"n":48,"q":"Какой вид возбудимости соответствует локальному ответу?","o":[["абсолютная рефрактерность;",0],["субнормальная возбудимость;",0],["повышенная возбудимость;",1],["относительная рефрактерность.",0]]},{"i":"1-49","s":1,"n":49,"q":"Какой вид возбудимости соответствует фазе следовой гиперполяризации потенциала действия?","o":[["абсолютная рефрактерность;",0],["супернормальная возбудимость;",0],["субнормальная возбудимость;",1],["относительная рефрактерность.",0]]},{"i":"1-50","s":1,"n":50,"q":"Возбудимость в фазу следовой деполяризации характеризуется ...","o":[["абсолютной рефрактерностью;",0],["супернормальной возбудимостью;",1],["относительной рефрактерностью;",0],["субнормальной возбудимостью.",0]]},{"i":"1-51","s":1,"n":51,"q":"Почему токи УВЧ не вызывают сокращений мышц при действии на ткани?","o":[["длительность их импульсов больше полезного времени;",0],["ткани организма человека не реагируют на токи УВЧ;",0],["длительность импульсов соответствует полезному времени;",0],["длительность импульса очень короткая и деполяризация не происходит.",1]]},{"i":"1-52","s":1,"n":52,"q":"Минимальная сила раздражителя, способная вызвать возбуждение при достаточной длительности раздражения, называется ...","o":[["хронаксией;",0],["реобазой;",1],["полезным временем;",0],["электротоном.",0]]},{"i":"1-53","s":1,"n":53,"q":"Минимальное время, в течение которого должен действовать раздражитель величиной в две реобазы, чтобы вызвать возбуждение, называется ...","o":[["реобазой;",0],["временем реакции;",0],["полезным временем;",0],["хронаксией.",1]]},{"i":"1-54","s":1,"n":54,"q":"Что показывает кривая Гоорвега – Вейса – Лапика?","o":[["закон «всё или ничего»;",0],["закон «силы»;",0],["биоэлектрическую природу возбуждения;",0],["зависимость между силой раздражителя и временем его действия;",1],["зависимость между временем действия раздражителя и возбуждением.",0]]},{"i":"1-55","s":1,"n":55,"q":"Минимальное время, в течение которого должен действовать раздражитель величиной в одну реобазу, чтобы вызвать возбуждение, называется ...","o":[["хронаксией;",0],["аккомодацией;",0],["полезным временем;",1],["адаптацией.",0]]},{"i":"1-56","s":1,"n":56,"q":"Наибольшей возбудимостью из перечисленных обладает ткань с хронаксией, равной ...","o":[["0,5 мс;",0],["0,15 мс;",0],["0,05 мс;",1],["0,4 мс.",0]]},{"i":"1-57","s":1,"n":57,"q":"Наибольшей возбудимостью из перечисленных обладает ткань с реобазой, равной ...","o":[["3 вольта;",0],["4 вольта;",0],["2 вольта;",1],["5 вольт.",0]]},{"i":"1-58","s":1,"n":58,"q":"В начале действия постоянного тока на ткань возбудимость под катодом ...","o":[["понижается;",0],["повышается;",1],["не изменяется;",0],["сначала понижается, затем повышается.",0]]},{"i":"1-59","s":1,"n":59,"q":"В начале действия постоянного тока на ткань возбудимость под анодом ...","o":[["повышается;",0],["не изменяется;",0],["динамично изменяется;",0],["понижается.",1]]},{"i":"1-60","s":1,"n":60,"q":"Изменение возбудимости клеток или тканей при действии постоянного электрического тока называется ...","o":[["реобазой;",0],["физиологическим электротоном;",1],["законом «всё или ничего»;",0],["лабильностью;",0],["электрограммой.",0]]},{"i":"1-61","s":1,"n":61,"q":"Изменение возбудимости клеток или тканей при действии постоянного тока под катодом называется ...","o":[["анэлектротоном;",0],["анодической депрессией;",0],["аккомодацией;",0],["катэлектротоном;",1],["катодической экзальтацией.",0]]},{"i":"1-62","s":1,"n":62,"q":"Изменение возбудимости клеток или тканей при действии постоянного тока под анодом называется ...","o":[["катэлектротоном;",0],["анэлектротоном;",1],["анодической депрессией;",0],["аккомодацией;",0],["катодической экзальтацией.",0]]},{"i":"1-63","s":1,"n":63,"q":"В момент замыкания электрической цепи постоянного тока возбуждение возникает ...","o":[["под катодом;",1],["анодом;",0],["анодом и катодом;",0],["возбуждение не возникает ни под одним из электродов.",0]]},{"i":"1-64","s":1,"n":64,"q":"Анодическая экзальтация — это ...","o":[["повышение возбудимости под анодом при длительном действии переменного тока;",0],["повышение возбудимости под анодом при действии переменного тока;",0],["повышение возбудимости под анодом при действии постоянного тока.",1]]},{"i":"1-65","s":1,"n":65,"q":"Катодическая депрессия — это ...","o":[["снижение возбудимости под катодом при длительном действии переменного тока;",0],["снижение возбудимости под катодом при действии переменного тока;",0],["снижение возбудимости под катодом при длительном действии постоянного тока подпороговой величины;",1],["снижение возбудимости под катодом при действии постоянного тока.",0]]},{"i":"1-66","s":1,"n":66,"q":"В момент размыкания электрической цепи постоянного тока возбуждение возникает ...","o":[["под катодом;",0],["катодом и анодом;",0],["анодом;",1],["ни под одним из электродов возбуждение не возникает.",0]]},{"i":"1-67","s":1,"n":67,"q":"Увеличение концентрации Ca²⁺ в саркоплазме во время сокращения мышечной клетки происходит вследствие ...","o":[["открытия кальциевых каналов терминальных цистерн;",1],["активации кальциевого насоса саркоплазматического ретикулума;",0],["стимуляции кальциевых рецепторов;",0],["конформационных изменений кальциевых помп;",0],["активации кальциевых каналов ядерной мембраны.",0]]},{"i":"1-68","s":1,"n":68,"q":"Какова доля мышечной ткани по отношению к общей массе тела у среднестатистического человека?","o":[["40 %;",1],["10 %;",0],["20 %;",0],["60 %.",0]]},{"i":"1-69","s":1,"n":69,"q":"Какое значение имеет величина критического уровня деполяризации для скелетной мускулатуры?","o":[["50 мВ;",1],["80 мВ;",0],["70 мВ;",0],["90 мВ;",0],["30 мВ.",0]]},{"i":"1-70","s":1,"n":70,"q":"Какая величина потенциала покоя характерна для гладких мышц?","o":[["–(30–50) мВ;",1],["+(30–70) мВ;",0],["+(80–90) мВ;",0],["–(80–90) мВ.",0]]},{"i":"1-71","s":1,"n":71,"q":"Сколько времени длится потенциал действия одиночного мышечного волокна?","o":[["0,1 мс;",0],["100 мс;",0],["2–5 мс;",1],["300 мс.",0]]},{"i":"1-72","s":1,"n":72,"q":"Нейромоторная единица — это ...","o":[["группа быстро сокращающихся мышечных волокон;",0],["группа быстро и медленно сокращающихся мышечных волокон;",0],["двигательный нейрон и группа иннервируемых им экстрафузальных мышечных волокон.",1]]},{"i":"1-73","s":1,"n":73,"q":"«Красные» мышечные волокна характеризуются ...","o":[["малым количеством миоглобина и гликогена, низкой утомляемостью;",0],["более сильными, но быстро утомляемыми миофибриллами;",0],["большим содержанием миоглобина и гликогена, низкой утомляемостью, преобладанием аэробных процессов;",1],["более слабыми, быстро утомляемыми миофибриллами.",0]]},{"i":"1-74","s":1,"n":74,"q":"«Белые» мышечные волокна характеризуются ...","o":[["более слабыми, но медленно утомляемыми миофибриллами;",0],["большим содержанием миоглобина и гликогена, низкой утомляемостью;",0],["более сильными, но быстро утомляемыми миофибриллами, выраженными анаэробными процессами;",1],["малым количеством миоглобина и гликогена, низкой утомляемостью.",0]]},{"i":"1-75","s":1,"n":75,"q":"Амплитуда сокращения одиночного мышечного волокна при увеличении силы раздражителя ...","o":[["уменьшается;",0],["сначала увеличивается, потом уменьшается;",0],["остается без изменения;",1],["увеличивается до достижения максимума.",0]]},{"i":"1-76","s":1,"n":76,"q":"Какие структуры из приведенных подчиняются закону «силы»?","o":[["сердечная мышца;",0],["одиночное нервное волокно;",0],["скелетная мышца;",1],["одиночное мышечное волокно.",0]]},{"i":"1-77","s":1,"n":77,"q":"Какие структуры из приведенных подчиняются закону «всё или ничего»?","o":[["одиночное мышечное волокно;",1],["гладкая мышца;",0],["нервный ствол;",0],["все ответы правильные;",0],["скелетная мышца.",0]]},{"i":"1-78","s":1,"n":78,"q":"Как называется сокращение мышцы при ее неизменной длине?","o":[["изометрическое;",1],["изотоническое;",0],["ауксотоническое;",0],["пессимальное.",0]]},{"i":"1-79","s":1,"n":79,"q":"Как называется сокращение мышцы, возникающее при раздражении импульсами, интервал между которыми превышает длительность сокращения?","o":[["гладкий тетанус;",0],["зубчатый тетанус;",0],["одиночные сокращения;",1],["пессимум;",0],["оптимум.",0]]},{"i":"1-80","s":1,"n":80,"q":"Почему ионы Ca²⁺ являются посредниками в электромеханическом сопряжении в мышцах?","o":[["кальций пассивно транспортируется в цистерны саркоплазматического ретикулума, что позволяет образовывать мостики, связывающие актин и миозин;",0],["кальций активно транспортируется из цистерн саркоплазматического ретикулума, что позволяет образовывать мостики, связывающие актин и миозин;",0],["кальций, изменяя конформацию тропонина, тропомиозина, освобождает активные центры актина для поперечных мостиков миозина;",1],["кальций, изменяя конформацию тропонина, тропомиозина, освобождает активные центры миозина для поперечных мостиков актина.",0]]},{"i":"1-81","s":1,"n":81,"q":"Чем обусловлено расслабление мышцы?","o":[["освобождением Ca²⁺ из цистерн саркоплазматического ретикулума;",0],["блокированием АТФазы;",0],["активным транспортом Ca²⁺ в цистерны саркоплазматического ретикулума и снижением его содержания в саркоплазме;",1],["образованием мостиков между актином и миозином.",0]]},{"i":"1-82","s":1,"n":82,"q":"При какой длине саркомера его сила сокращения будет максимальна?","o":[["1,5 мкм (при сильном перекрытии актиновых и миозиновых нитей);",0],["2,9 мкм (при ниже среднего перекрытии актиновых и миозиновых нитей);",0],["2,2 мкм (при среднем перекрытии актиновых и миозиновых нитей);",1],["3,6 мкм (при малом перекрытии актиновых и миозиновых нитей).",0]]},{"i":"1-83","s":1,"n":83,"q":"Энергия АТФ используется в мышце ...","o":[["для работы Na⁺/K⁺-насоса;",0],["процесса «скольжения» актиновых и миозиновых нитей;",0],["для работы кальциевого насоса;",0],["все ответы правильные.",1]]},{"i":"1-84","s":1,"n":84,"q":"Из саркоплазматического ретикулума при возбуждении выходят в миоплазму ионы ...","o":[["кальция;",1],["калия;",0],["хлора;",0],["натрия;",0],["все ответы правильные.",0]]},{"i":"1-85","s":1,"n":85,"q":"Опыт с каким веществом, излучающим свет при взаимодействии с Ca²⁺, демонстрирует его внутриклеточное высвобождение при сокращении мышцы?","o":[["экворин;",1],["тетродотоксин;",0],["тетраэтиламмоний;",0],["коннексон.",0]]},{"i":"1-86","s":1,"n":86,"q":"Гладкий тетанус, в отличие от зубчатого, возникает:","o":[["при меньшей частоте раздражения;",0],["одинаковой частоте раздражения;",0],["большей частоте раздражения;",1],["использовании токов сверхвысокой частоты.",0]]},{"i":"1-87","s":1,"n":87,"q":"В каком из вариантов приведена правильная последовательность процессов передачи возбуждения в нервно-мышечном синапсе?","o":[["деполяризация пресинаптической мембраны → вхождение кальция внутрь окончания → открытие кальциевых каналов → выделение ацетилхолина в синаптическую щель → взаимодействие ацетилхолина с холинорецепторами → возникновение потенциала действия → развитие потенциала концевой пластинки;",0],["деполяризация пресинаптической мембраны → открытие кальциевых каналов → вхождение кальция внутрь окончания → выделение ацетилхолина в синаптическую щель → взаимодействие ацетилхолина с холинорецепторами → развитие потенциала концевой пластинки → возникновение потенциала действия;",1],["реполяризация пресинаптической мембраны → вхождение кальция внутрь окончания → открытие кальциевых каналов → выделение ацетилхолина в синаптическую щель → взаимодействие ацетилхолина с холинорецепторами → возникновение потенциала действия → развитие потенциала концевой пластинки;",0],["деполяризация пресинаптической мембраны → открытие кальциевых каналов → вхождение кальция внутрь окончания → выделение ацетилхолина в синаптическую щель → взаимодействие ацетилхолина с адренорецепторами → развитие потенциала концевой пластинки → возникновение потенциала действия.",0]]},{"i":"1-88","s":1,"n":88,"q":"В каком из вариантов приведена правильная последовательность событий, ведущих к сокращению мышечного волокна?","o":[["раздражение → возникновение потенциала действия → проведение его вдоль клеточной мембраны → освобождение кальция из саркоплазматического ретикулума → проведение потенциала действия вглубь волокна по трубочкам → взаимодействие актиновых и миозиновых нитей;",0],["раздражение → возникновение потенциала действия → проведение его вдоль клеточной мембраны → освобождение кальция из саркоплазматического ретикулума → проведение потенциала действия вглубь волокна по трубочкам → освобождение калия из саркоплазматического ретикулума → взаимодействие актиновых и миозиновых нитей;",0],["раздражение → возникновение потенциала действия → проведение его вдоль клеточной мембраны → проведение потенциала действия вглубь волокна по поперечным трубочкам → освобождение кальция из саркоплазматического ретикулума → взаимодействие актиновых и миозиновых нитей.",1]]},{"i":"1-89","s":1,"n":89,"q":"В каком из вариантов приведена правильная последовательность событий при одиночном мышечном сокращении?","o":[["фаза расслабления, фаза укорочения, латентная фаза;",0],["фаза укорочения, фаза расслабления, латентная фаза;",0],["латентный период, фаза укорочения, фаза расслабления;",1],["латентный период, фаза расслабления, фаза укорочения.",0]]},{"i":"1-90","s":1,"n":90,"q":"В какую фазу мышечного сокращения должно попасть очередное раздражение, чтобы мышца пришла в состояние гладкого тетануса?","o":[["в фазу расслабления;",0],["латентную фазу;",0],["фазу укорочения;",1],["фазу деполяризации.",0]]},{"i":"1-91","s":1,"n":91,"q":"В какую фазу мышечного сокращения должно попасть очередное раздражение, чтобы мышца пришла в состояние зубчатого тетануса?","o":[["в фазу расслабления;",1],["латентный период;",0],["фазу укорочения;",0],["фазу реполяризации.",0]]},{"i":"1-92","s":1,"n":92,"q":"При ауксотоническом сокращении отмечается ...","o":[["постоянная величина мышечного напряжения при ее укорочении;",0],["постоянная длина мышцы при возрастающей величине мышечного напряжения;",0],["изменение как напряжения мышцы, так и ее длины;",1],["уменьшение напряжения мышцы при уменьшении ее длины.",0]]},{"i":"1-93","s":1,"n":93,"q":"Почему возникает гладкий тетанус при ритмической стимуляции мышц с большой частотой?","o":[["происходит неполная суммация одиночных мышечных сокращений;",0],["происходит совпадение фаз возбуждения и возбудимости;",0],["происходит полная суммация сокращений одиночных мышечных волокон;",1],["происходит реверберация одиночных мышечных сокращений.",0]]},{"i":"1-94","s":1,"n":94,"q":"Почему возникает явление пессимума?","o":[["вследствие попадания последующего раздражителя в фазу рефрактерности;",1],["вследствие попадания последующего раздражителя в фазу субнормальной возбудимости;",0],["вследствие попадания последующего раздражителя в фазу супернормальной возбудимости;",0],["вследствие попадания последующего раздражителя в фазу повышенной возбудимости.",0]]},{"i":"1-95","s":1,"n":95,"q":"При каких нагрузках мышца способна выполнять максимальную работу?","o":[["минимальных;",0],["максимальных;",0],["средних;",1],["величина работы мышцы не зависит от величины нагрузки.",0]]},{"i":"1-96","s":1,"n":96,"q":"Амплитуда одиночного мышечного сокращения при раздражении изолированного мышечного волокна пороговым или сверхпороговым раздражителем будет ...","o":[["большей при воздействии сверхпорогового раздражителя;",0],["меньшей при воздействии порогового раздражителя;",0],["одинаковой в обоих случаях;",1],["меньшей при воздействии порогового раздражителя и большей при воздействии сверхпорогового раздражителя.",0]]},{"i":"1-97","s":1,"n":97,"q":"Чему равна удельная мышечная сила мышцы, если площадь ее физиологического поперечного сечения равна 5 см², а максимальный груз, поднимаемый ею, равен 25 кг?","o":[["125 кг/см²;",0],["20 кг/см²;",0],["5 кг/см²;",1],["30 кг/см².",0]]},{"i":"1-98","s":1,"n":98,"q":"Какая из перечисленных мышц развивает наибольшую абсолютную силу (16,8 кг/см²)?","o":[["двуглавая мышца плеча;",0],["икроножная;",0],["камбаловидная;",0],["трехглавая мышца плеча.",1]]},{"i":"1-99","s":1,"n":99,"q":"Какая амплитуда потенциала действия характерна для мышечного волокна скелетной мускулатуры?","o":[["30–50 мВ;",0],["70–80 мВ;",0],["120–130 мВ;",1],["около 0 мВ.",0]]},{"i":"1-100","s":1,"n":100,"q":"Для какой мышечной ткани характерны способность к автоматии, более низкий потенциал покоя, относительно медленные и продолжительные тонические сокращения?","o":[["для гладкой мышечной ткани;",1],["скелетной мышечной ткани;",0],["сердечной мышечной ткани;",0],["всех указанных видов мышц.",0]]},{"i":"1-101","s":1,"n":101,"q":"В гладкой мышечной ткани иннервация осуществляется через специальные образования ...","o":[["варикозы;",1],["коннексоны;",0],["нексус;",0],["электрический синапс.",0]]},{"i":"1-102","s":1,"n":102,"q":"В гладких мышцах ионы Ca²⁺ реализуют свое триггерное действие через взаимодействие ...","o":[["с кальмодулином;",1],["тропонином;",0],["актином;",0],["тропонин-тропомиозион комплексом;",0],["с миозином.",0]]},{"i":"1-103","s":1,"n":103,"q":"При сокращении гладкомышечных клеток ...","o":[["сократительный стимул (нервный импульс, гормон) стимулирует высвобождение Ca²⁺ из саркоплазматического ретикулума;",0],["Ca²⁺ связывается с кальмодулином;",0],["активируется киназа легких цепей миозина;",0],["миозин должен быть вначале фосфорилирован, после чего он проявляет АТФазную активность;",0],["все ответы правильные.",1]]},{"i":"1-104","s":1,"n":104,"q":"Кем впервые было сформулировано представление об активном отдыхе?","o":[["И.П. Павловым;",0],["Л. Гальвани;",0],["И.М. Сеченовым;",1],["Э. Пфлюгером;",0],["А.А. Ухтомским.",0]]},{"i":"1-105","s":1,"n":105,"q":"Что такое парабиоз?","o":[["локальное длительное состояние торможения, возникающее под действием наркотических и других веществ;",0],["локальное длительное состояние возбуждения, возникающее под действием наркотических или других веществ;",1],["зависимость между силой раздражителя и временем его действия;",0],["пассивный транспорт с помощью специализированных структур.",0]]},{"i":"1-106","s":1,"n":106,"q":"В каком из вариантов приведена правильная последовательность развития фаз парабиоза?","o":[["тормозная → уравнительная → парадоксальная;",0],["парадоксальная → тормозная → уравнительная;",0],["уравнительная → парадоксальная → тормозная;",1],["уравнительная → тормозная → парадоксальная.",0]]},{"i":"1-107","s":1,"n":107,"q":"Какое определение лабильности наиболее верное?","o":[["минимальная сила раздражителя, необходимая, чтобы вызвать возбуждение;",0],["минимальное время, в течение которого должен действовать раздражитель по силе, равный пороговому, чтобы вызвать ответную реакцию;",0],["максимальное количество импульсов, которое клетка может воспроизвести за 1 с, в соответствии с частотой раздражения;",1],["максимальное время, в течение которого должен действовать раздражитель по силе, равный порогу, чтобы вызвать ответную реакцию.",0]]},{"i":"1-108","s":1,"n":108,"q":"Ткань обладает наибольшей лабильностью, если длительность потенциала действия равна ...","o":[["3 мс;",0],["10 мс;",0],["1 мс;",1],["20 мс.",0]]},{"i":"1-109","s":1,"n":109,"q":"Что такое усвоение ритма?","o":[["уменьшение лабильности ткани в ходе ритмического раздражения;",0],["уменьшение возбудимости ткани в ходе ритмического раздражения;",0],["повышение лабильности ткани в ходе ритмического раздражения;",1],["повышение возбудимости ткани в ходе ритмического раздражения.",0]]},{"i":"1-110","s":1,"n":110,"q":"Чему равна лабильность нервных волокон группы C, если длительность потенциала действия составляет 2 мс?","o":[["1000 имп/с;",0],["5000 имп/с;",0],["500 имп/с;",1],["50 имп/с;",0],["300 имп/с.",0]]},{"i":"1-111","s":1,"n":111,"q":"Чему равна лабильность нервных волокон группы B, если длительность потенциала действия составляет 1 мс?","o":[["600 имп/с;",0],["100 имп/с;",0],["1000 имп/с;",1],["300 имп/с.",0]]},{"i":"1-112","s":1,"n":112,"q":"Чему равна лабильность нервных волокон группы A, если длительность потенциала действия составляет 0,5 мс?","o":[["5000 имп/с;",0],["1000 имп/с;",0],["200 имп/с;",0],["2000 имп/с.",1]]},{"i":"1-113","s":1,"n":113,"q":"Ткань обладает наибольшей возбудимостью, если ее лабильность равна ...","o":[["200 имп/с;",0],["300 имп/с;",1],["150 имп/с;",0],["100 имп/с.",0]]},{"i":"1-114","s":1,"n":114,"q":"Кто впервые ввел в обращение термин «синапс»?","o":[["И.П. Павлов;",0],["Ю. Бернштейн;",0],["Ч. Шеррингтон;",1],["Дж. Экклс.",0]]},{"i":"1-115","s":1,"n":115,"q":"В электрическом синапсе протеиновый комплекс клеточной мембраны, обеспечивающий передачу сигнала посредством возникновения локальных токов между двумя клетками, называют ...","o":[["коннексоном;",1],["экворином;",0],["тетродотоксином;",0],["тетраэтиламмонием.",0]]},{"i":"1-116","s":1,"n":116,"q":"С помощью каких структур осуществляется передача сигнала в электрическом синапсе?","o":[["Na⁺/K⁺-насоса;",0],["посредника (медиатора);",0],["коннексонов;",1],["ионных мембранных каналов;",0],["все ответы правильные.",0]]},{"i":"1-117","s":1,"n":117,"q":"В чем суть принципа Дейла?","o":[["как правило, в синаптических окончаниях одного нейрона выделяется один медиатор;",1],["химический синапс работает с помощью медиаторов;",0],["электрический синапс работает с помощью химического посредника;",0],["химический синапс работает в одном направлении.",0]]},{"i":"1-118","s":1,"n":118,"q":"Для какого синапса характерны односторонность проведения возбуждения, синаптическая задержка, низкая лабильность, повышенная утомляемость, трансформация ритма возбуждения, высокая чувствительность к лекарствам и ядам?","o":[["электрического;",0],["смешанного;",0],["химического.",1]]},{"i":"1-119","s":1,"n":119,"q":"Какой из приведенных медиаторов является тормозным?","o":[["γ-аминомасляная кислота;",1],["адреналин;",0],["норадреналин;",0],["дофамин.",0]]},{"i":"1-120","s":1,"n":120,"q":"В какой структуре нервно-мышечного препарата раньше всего развиваются процессы утомления?","o":[["в синапсе;",1],["скелетной мышце;",0],["нервном стволе.",0]]},{"i":"1-121","s":1,"n":121,"q":"Медиатором в нервно-мышечных синапсах человека является ...","o":[["адреналин;",0],["ацетилхолин;",1],["норадреналин;",0],["γ-аминомасляная кислота;",0],["все ответы правильные.",0]]},{"i":"1-122","s":1,"n":122,"q":"На постсинаптической мембране нервно-мышечного синапса при возбуждении возникает ...","o":[["гиперполяризация мембраны;",0],["потенциал действия;",0],["потенциал концевой пластинки;",1],["аккомодация.",0]]},{"i":"1-123","s":1,"n":123,"q":"Кратковременная слабая деполяризация постсинаптической мембраны, вызванная выделением отдельных квантов медиатора, называется ...","o":[["возбуждающим постсинаптическим потенциалом;",0],["тормозным постсинаптическим потенциалом;",0],["потенциалом концевой пластинки;",0],["миниатюрным потенциалом концевой пластинки.",1]]},{"i":"1-124","s":1,"n":124,"q":"Какой тип синапсов работает по принципу «клапана»?","o":[["химический;",1],["электрический;",0],["смешанный;",0],["ретроградный.",0]]},{"i":"1-125","s":1,"n":125,"q":"Какие синапсы отличаются многообразием медиаторов?","o":[["периферические (органные);",0],["мионевральные;",0],["центральные (межнейронные);",1],["электрические.",0]]},{"i":"1-126","s":1,"n":126,"q":"Чему равно время синаптической задержки в нервно-мышечном синапсе?","o":[["3 мс;",0],["30 мс;",0],["0,3 мс;",1],["300 мс.",0]]},{"i":"1-127","s":1,"n":127,"q":"Как называются вещества, способные изменять синаптическую передачу путем изменения скорости и количества образования медиатора, а также чувствительность постсинаптической мембраны к медиатору?","o":[["модуляторы;",1],["медиаторы;",0],["индукторы;",0],["ингибиторы;",0],["все ответы правильные.",0]]},{"i":"1-128","s":1,"n":128,"q":"Как изменится синаптическая передача при ингибировании холинэстеразы?","o":[["ускорится;",0],["холинэстераза не влияет на синаптическую передачу;",0],["замедлитcя вплоть до полной блокады передачи возбуждения;",1],["резко ускорится.",0]]},{"i":"1-129","s":1,"n":129,"q":"Как влияет яд кураре на синаптическую передачу?","o":[["облегчается взаимодействие с холинорецепторами постсинаптической мембраны;",0],["происходит блокада холинорецепторов постсинаптической мембраны;",1],["происходит блокада синаптической передачи вследствие длительной и стойкой деполяризации постсинаптической мембраны;",0],["тормозится вследствие взаимодействия с адренорецепторами постсинаптической мембраны.",0]]},{"i":"1-130","s":1,"n":130,"q":"На чем основан механизм действия фосфорорганических отравляющих веществ?","o":[["ингибировании холинэстеразы;",1],["активировании холинэстеразы;",0],["активировании холинорецепторов;",0],["ингибировании холинорецепторов.",0]]},{"i":"1-131","s":1,"n":131,"q":"Что происходит на постсинаптической мембране под влиянием возбуждающих медиаторов?","o":[["возникновение тормозного постсинаптического потенциала (гиперполяризация);",0],["появление тормозного постсинаптического потенциала (деполяризация);",0],["возникновение возбуждающего постсинаптического потенциала (деполяризация);",1],["торможение возбуждающего постсинаптического потенциала (деполяризация).",0]]},{"i":"1-132","s":1,"n":132,"q":"Связывание медиатора с ионотропным рецептором за счет аллостерического эффекта приводит ...","o":[["к открытию ионного канала;",1],["передаче сигнала, расположенному внутри клетки G-белку;",0],["возникновению локальных токов;",0],["активации коннексонов.",0]]},{"i":"1-133","s":1,"n":133,"q":"Связывание медиатора с метаботропным рецептором обеспечивает ...","o":[["передачу сигнала к расположенному внутри клетки G-белку;",1],["открытие ионного канала;",0],["закрытие ионного канала;",0],["открытие медленных ворот.",0]]},{"i":"1-134","s":1,"n":134,"q":"Первичные мессенджеры — это ...","o":[["химические вещества, способные взаимодействовать с рецепторами на мембране, инициируя различные клеточные эффекты;",1],["химические вещества, продуцируемые эпителиальными клетками;",0],["химические вещества, относящиеся к семейству мембранных белков-рецепторов;",0],["цитокины, обеспечивающие взаимодействие между клетками.",0]]},{"i":"1-135","s":1,"n":135,"q":"Что характерно для процесса проведения возбуждения в нервных волокнах?","o":[["принцип Дейла, односторонность, утомляемость;",0],["закон «всё или ничего», анатомическая и физиологическая целостность;",0],["анатомическая и физиологическая целостность, двухсторонность и изолированность проведения;",1],["принцип Дейла, анатомическая и физиологическая целостность;",0],["все ответы правильные.",0]]},{"i":"1-136","s":1,"n":136,"q":"Как называется участок мембраны осевого цилиндра нервного волокна шириной около 1 мкм, не покрытый миелиновой оболочкой?","o":[["перехват Ранвье;",1],["терминаль аксона;",0],["аксонный холмик;",0],["пресинаптическая терминаль.",0]]},{"i":"1-137","s":1,"n":137,"q":"Какая структура выполняет изолирующую и трофическую функцию в миелинизированном нервном волокне?","o":[["нейрофибриллы;",0],["микротубулы;",0],["мембрана аксона;",0],["миелиновая оболочка.",1]]},{"i":"1-138","s":1,"n":138,"q":"Возбуждение в немиелинизированных нервных волокнах распространяется ...","o":[["скачкообразно, через участки волокна, покрытые миелиновой оболочкой;",0],["непрерывно, вдоль всей мембраны, в обе стороны от возбужденного участка;",1],["в направлении движения ионов;",0],["в направлении движения аксоплазмы.",0]]},{"i":"1-139","s":1,"n":139,"q":"Возбуждение в миелинизированных нервных волокнах распространяется ...","o":[["непрерывно, вдоль всей мембраны, от возбужденного к невозбужденному участкам;",0],["электротонически в обе стороны от места возникновения возбуждения;",0],["скачкообразно, в обе стороны, «перепрыгивая» через участки, покрытые миелиновой оболочкой;",1],["в направлении движения аксоплазмы.",0]]},{"i":"1-140","s":1,"n":140,"q":"Какую скорость распространения возбуждения имеют миелиновые нервные волокна в сравнении с безмиелиновыми?","o":[["меньшую;",0],["одинаковую;",0],["большую.",1]]},{"i":"1-141","s":1,"n":141,"q":"Какой эффект наблюдается в нервном волокне, помещенном в ванночку с дистиллированной водой, при действии раздражителя сверхпороговой силы?","o":[["нервное волокно мгновенно возбуждается;",0],["нервное волокно возбуждается очень медленно;",0],["нервное волокно не генерирует потенциала действия;",1],["возникает физиологический электротон.",0]]},{"i":"1-142","s":1,"n":142,"q":"Как при раздражении нервного волокна распространяется возбуждение?","o":[["только в центробежном направлении;",0],["только в центростремительном направлении;",0],["в центробежном и центростремительном направлениях.",1]]},{"i":"1-143","s":1,"n":143,"q":"Как правило, скорость проведения импульса возбуждения по нервному волокну ...","o":[["с увеличением диаметра возрастает;",1],["с увеличением диаметра уменьшается;",0],["не зависит от диаметра;",0],["зависит от толщины мембраны.",0]]},{"i":"1-144","s":1,"n":144,"q":"Потенциал действия какой из приведенных тканей имеет наибольшую продолжительность?","o":[["скелетной мышцы;",0],["гладкой мышцы;",0],["нервного волокна;",0],["сердечной мышцы.",1]]},{"i":"1-145","s":1,"n":145,"q":"Какие типы каналов открываются при возбуждении тормозных синапсов?","o":[["натриевые и кальциевые;",0],["натриевые и калиевые;",0],["калиевые и хлорные;",1],["калиевые и кальциевые.",0]]},{"i":"1-146","s":1,"n":146,"q":"Разновидностью какого синапса является эфапс?","o":[["электрического;",1],["химического;",0],["смешанного.",0]]},{"i":"1-147","s":1,"n":147,"q":"При увеличении внеклеточной концентрации ионов калия величина потенциала покоя ...","o":[["увеличивается;",0],["уменьшается;",1],["остается неизменной.",0]]},{"i":"1-148","s":1,"n":148,"q":"При увеличении внеклеточной концентрации ионов калия возбудимость клетки ...","o":[["увеличивается;",1],["уменьшается;",0],["остается неизменной.",0]]},{"i":"1-149","s":1,"n":149,"q":"Основной механизм удаления избытка ионов калия из межклеточной жидкости ...","o":[["облегченная диффузия;",0],["осмос;",0],["работа ионных насосов.",1]]},{"i":"1-150","s":1,"n":150,"q":"При увеличении внеклеточной концентрации ионов натрия величина потенциала покоя ...","o":[["незначительно увеличивается;",1],["уменьшается;",0],["остается неизменной.",0]]},{"i":"1-151","s":1,"n":151,"q":"При увеличении внеклеточной концентрации ионов натрия возбудимость клетки ...","o":[["уменьшается;",0],["незначительно увеличивается;",1],["остается неизменной.",0]]},{"i":"1-152","s":1,"n":152,"q":"Соотношение проницаемости мембраны нервного волокна для ионов калия, натрия и хлора в состоянии покоя (K⁺ : Na⁺ : Cl⁻) ...","o":[["1 : 0,04 : 0,45;",1],["0,04 : 1 : 0,45;",0],["1 : 1 : 1.",0]]},{"i":"1-153","s":1,"n":153,"q":"Соотношение проницаемости мембраны нервного волокна для ионов калия, натрия и хлора при возбуждении (K⁺ : Na⁺ : Cl⁻) ...","o":[["20 : 1 : 0,45;",0],["1 : 20 : 0,45;",1],["1 : 1 : 1;",0],["20 : 20 : 20.",0]]},{"i":"1-154","s":1,"n":154,"q":"Сдвиг критического уровня деполяризации в сторону потенциала покоя приведет ...","o":[["к понижению возбудимости клетки;",0],["повышению возбудимости клетки;",1],["возбудимость клетки не изменится.",0]]},{"i":"1-155","s":1,"n":155,"q":"Явление оптимума при регистрации мышечного сокращения возникает, если последующий раздражитель попадает в фазу ...","o":[["абсолютной рефрактерности;",0],["супернормальной возбудимости;",1],["относительной рефрактерности;",0],["субнормальной возбудимости.",0]]},{"i":"1-156","s":1,"n":156,"q":"Какой метод позволяет изучить силу мышц?","o":[["эргография;",0],["динамометрия;",1],["хронаксиметрия;",0],["гальванометрия.",0]]},{"i":"1-157","s":1,"n":157,"q":"Какой метод используют для изучения зависимости между силой и длительностью действия раздражителя и ответной реакцией на его действие?","o":[["эргография;",0],["динамометрия;",0],["хронаксиметрия;",1],["гальванометрия.",0]]},{"i":"1-158","s":1,"n":158,"q":"Каналы, расположенные на постсинаптической мембране химического синапса и проницаемые для ионов Na⁺ и K⁺, относят ...","o":[["к неспецифическим;",0],["хемозависимым;",1],["потенциал-зависимым;",0],["все ответы правильные.",0]]},{"i":"1-159","s":1,"n":159,"q":"Почему в фазу локального ответа возбудимость нервной ткани повышается?","o":[["открываются все потенциал-зависимые натриевые каналы;",0],["происходит инактивация Na⁺-каналов и открытие K⁺-каналов;",0],["уменьшается разница между значением потенциала покоя и критическим уровнем деполяризации;",1],["поступление ионов Na⁺ прекращается и наблюдается выход ионов K⁺.",0]]},{"i":"1-160","s":1,"n":160,"q":"Что такое локальный ответ?","o":[["регионарная деполяризация мембраны, при которой открываются потенциал-зависимые калиевые каналы;",0],["резкое снижение проницаемости мембраны для ионов Na⁺;",0],["регионарная деполяризация мембраны, не достигающая ее критического уровня;",1],["регионарная гиперполяризация мембраны, не достигающая ее критического уровня;",0],["все ответы правильные.",0]]},{"i":"1-161","s":1,"n":161,"q":"Что описывает теория «скользящих нитей»?","o":[["молекулярные механизмы сокращения скелетной мышцы;",1],["процессы активного транспорта;",0],["восприятие звуков;",0],["суммацию одиночных мышечных сокращений.",0]]},{"i":"1-162","s":1,"n":162,"q":"К какому виду синапсов относится холинергический нервно-мышечный синапс?","o":[["электрические;",0],["ретроградные;",0],["метаботропные;",0],["ионотропные.",1]]},{"i":"1-163","s":1,"n":163,"q":"Кем была разработана теория «скользящих нитей»?","o":[["Х. Хаксли и А. Хаксли;",1],["Ю. Бернштейном;",0],["Д. Гольдманом;",0],["А. Ходжкином и А. Хаксли;",0],["Б. Катцем.",0]]},{"i":"1-164","s":1,"n":164,"q":"Какие «ворота» натриевых каналов закрываются при приближении потенциала мембраны к овершуту?","o":[["медленные активационные;",0],["быстрые инактивационные;",0],["медленные инактивационные;",1],["медленные активационные и быстрые инактивационные.",0]]},{"i":"1-165","s":1,"n":165,"q":"Активность Na⁺/K⁺-насоса и величина насосного тока увеличиваются ...","o":[["при увеличении внеклеточной концентрации ионов K⁺;",0],["увеличении внутриклеточной концентрации ионов Na⁺;",0],["увеличении внеклеточной концентрации ионов K⁺ и внутриклеточной концентрации ионов Na⁺;",0],["все ответы правильные.",1]]},{"i":"1-166","s":1,"n":166,"q":"Величина потенциала покоя измеряется ...","o":[["в кулонах;",0],["миллиамперах;",0],["миллиомах;",0],["милливольтах.",1]]},{"i":"1-167","s":1,"n":167,"q":"Проницаемость потенциал-чувствительных каналов изменяется ...","o":[["при действии химического вещества;",0],["изменении заряда мембраны;",1],["изменении концентрации соответствующего иона;",0],["изменении окислительно-восстановительного потенциала клетки.",0]]},{"i":"2-1","s":2,"n":1,"q":"Какие основные физиологические функции глии?","o":[["опорная, трофическая, изолирующая;",1],["интегративная;",0],["обеспечение процесса центрального торможения;",0],["оказание восходящего активирующего влияния на кору головного мозга;",0],["все ответы правильные.",0]]},{"i":"2-2","s":2,"n":2,"q":"Какие нейроны способны генерировать импульсы без воздействия раздражителей?","o":[["фоновоактивные;",1],["моносенсорные;",0],["полимодальные;",0],["униполярные.",0]]},{"i":"2-3","s":2,"n":3,"q":"Какой метод обеспечивает точное введение микроэлектродов и других микроприспособлений в глубоко лежащие структуры головного мозга?","o":[["рентгенографический;",0],["электроэнцефалографический;",0],["экстирпационный;",0],["компьютерной томографии;",0],["стереотаксический.",1]]},{"i":"2-4","s":2,"n":4,"q":"Кто впервые выдвинул представление о рефлекторной деятельности?","o":[["Я. Прохазка;",0],["Р. Декарт;",1],["И.П. Павлов;",0],["И.М. Сеченов.",0]]},{"i":"2-5","s":2,"n":5,"q":"Кто впервые предложил термин «рефлекс» использовать в физиологии?","o":[["Р. Декарт;",0],["И.П. Павлов;",0],["И.М. Сеченов;",0],["Я. Прохазка.",1]]},{"i":"2-6","s":2,"n":6,"q":"Кто впервые предположил рефлекторный характер психических процессов?","o":[["Р. Декарт;",0],["Я. Прохазка;",0],["И.М. Сеченов;",1],["И.П. Павлов.",0]]},{"i":"2-7","s":2,"n":7,"q":"Кто сформулировал основные принципы рефлекторной теории?","o":[["Р. Декарт;",0],["Я. Прохазка;",0],["И.М. Сеченов;",0],["И.П. Павлов.",1]]},{"i":"2-8","s":2,"n":8,"q":"Кем впервые был сформулирован принцип обратной афферентации в деятельности ЦНС?","o":[["И.П. Павловым;",0],["И.М. Сеченовым;",0],["П.К. Анохиным;",1],["Я. Прохазкой.",0]]},{"i":"2-9","s":2,"n":9,"q":"Какой из перечисленных принципов не относится к рефлекторной теории?","o":[["детерминизма;",0],["структурности;",0],["единства анализа и синтеза;",0],["сигнальности;",0],["подкрепления;",0],["реципрокности.",1]]},{"i":"2-10","s":2,"n":10,"q":"В чем заключается роль синапсов ЦНС?","o":[["являются местом возникновения возбуждения в ЦНС;",0],["формируют потенциал покоя нервной клетки;",0],["передают возбуждение с одного нейрона на другой;",1],["проводят токи покоя.",0]]},{"i":"2-11","s":2,"n":11,"q":"Что такое рефлекс?","o":[["ответная реакция организма на действие раздражителей при обязательном участии высших отделов нервной системы;",0],["ответная реакция организма на действие раздражителей при возможном участии нервной системы;",0],["ответная реакция организма на действие раздражителей при обязательном участии нервной системы;",1],["ответная реакция организма на действие раздражителей без участия нервной системы.",0]]},{"i":"2-12","s":2,"n":12,"q":"Время рефлекса исчисляется с момента воздействия раздражителя ...","o":[["до появления ответной реакции;",1],["окончания его действия;",0],["достижения полезного приспособительного результата;",0],["окончания ответной реакции.",0]]},{"i":"2-13","s":2,"n":13,"q":"С увеличением силы раздражения время рефлекторной реакции ...","o":[["уменьшается;",1],["не меняется;",0],["увеличивается.",0]]},{"i":"2-14","s":2,"n":14,"q":"При утомлении время рефлекса ...","o":[["не меняется;",0],["уменьшается;",0],["увеличивается.",1]]},{"i":"2-15","s":2,"n":15,"q":"От чего прежде всего зависит время рефлекса?","o":[["вида раздражителя;",0],["физиологических свойств рецептора;",0],["количества синапсов в его рефлекторной дуге;",1],["физиологических свойств эффектора.",0]]},{"i":"2-16","s":2,"n":16,"q":"Через какое время после нанесения раздражения пороговой силы наступит ответная реакция, если в рефлекторной дуге будут заблокированы синаптические рецепторы?","o":[["1–3 с;",0],["5–7 с;",0],["2–5 с;",0],["ответная реакция не наступит.",1]]},{"i":"2-17","s":2,"n":17,"q":"По какому звену рефлекторной дуги возбуждение распространяется с наименьшей скоростью?","o":[["афферентному звену;",0],["рецепторам;",0],["эфферентному звену;",0],["центральному звену.",1]]},{"i":"2-18","s":2,"n":18,"q":"Благодаря какому компоненту рефлекторная дуга превращается в рефлекторное кольцо?","o":[["детерминизма;",0],["структурности;",0],["единства анализа и синтеза;",0],["сигнальности;",0],["обратной связи.",1]]},{"i":"2-19","s":2,"n":19,"q":"Где располагаются вставочные нейроны соматической рефлекторной дуги спинномозгового рефлекса?","o":[["в передних рогах спинного мозга;",0],["боковых рогах спинного мозга;",0],["задних рогах спинного мозга;",1],["спинномозговых узлах.",0]]},{"i":"2-20","s":2,"n":20,"q":"Где находятся тела первичных афферентных нейронов соматической рефлекторной дуги?","o":[["в задних рогах спинного мозга;",0],["передних рогах спинного мозга;",0],["боковых рогах спинного мозга;",0],["спинномозговых ганглиях;",1],["вентральных корешках спинного мозга.",0]]},{"i":"2-21","s":2,"n":21,"q":"В какой части рефлекторной дуги имеется наибольшее отличие между вегетативным и соматическим рефлексами?","o":[["центральной;",0],["афферентной;",0],["эфферентной;",1],["рецепторной.",0]]},{"i":"2-22","s":2,"n":22,"q":"Какое количество нейронов включает эфферентная часть вегетативной рефлекторной дуги?","o":[["2;",1],["1;",0],["3;",0],["4.",0]]},{"i":"2-23","s":2,"n":23,"q":"Где располагаются вставочные нейроны вегетативной рефлекторной дуги спинномозгового рефлекса?","o":[["в задних рогах спинного мозга;",0],["передних рогах спинного мозга;",0],["спинномозговых узлах;",0],["боковых рогах спинного мозга.",1]]},{"i":"2-24","s":2,"n":24,"q":"Какое минимальное количество нейронов может быть в дуге вегетативного рефлекса?","o":[["1;",0],["2;",0],["4;",0],["3.",1]]},{"i":"2-25","s":2,"n":25,"q":"Где располагается конечный эфферентный нейрон вегетативной рефлекторной дуги?","o":[["в передних рогах спинного мозга;",0],["боковых рогах спинного мозга;",0],["вне ЦНС;",1],["в задних рогах спинного мозга.",0]]},{"i":"2-26","s":2,"n":26,"q":"Где располагается эфферентный нейрон соматической рефлекторной дуги спинномозгового рефлекса?","o":[["в боковых рогах спинного мозга;",0],["задних рогах спинного мозга;",0],["вне ЦНС;",0],["в передних рогах спинного мозга.",1]]},{"i":"2-27","s":2,"n":27,"q":"Какое количество нейронов включает эфферентная часть соматической рефлекторной дуги?","o":[["1;",1],["2;",0],["3;",0],["4.",0]]},{"i":"2-28","s":2,"n":28,"q":"Какое минимальное количество нейронов может быть в дуге спинномозгового рефлекса?","o":[["1;",0],["3;",0],["4;",0],["2.",1]]},{"i":"2-29","s":2,"n":29,"q":"Как называется способность нейрона устанавливать многочисленные синаптические связи с различными нервными клетками?","o":[["конвергенция;",0],["пролонгирование;",0],["суммация;",0],["дивергенция;",1],["трансформация ритма.",0]]},{"i":"2-30","s":2,"n":30,"q":"Как называется схождение различных путей проведения нервных импульсов к одной и той же нервной клетке?","o":[["дивергенция;",0],["пролонгирование;",0],["суммация;",0],["трансформация;",0],["конвергенция.",1]]},{"i":"2-31","s":2,"n":31,"q":"Нервные центры обладают ...","o":[["низкой чувствительностью к недостатку кислорода;",0],["отсутствием чувствительности к недостатку кислорода;",0],["высокой чувствительностью к недостатку кислорода.",1]]},{"i":"2-32","s":2,"n":32,"q":"Возбуждение в нервном центре распространяется ...","o":[["от эфферентного нейрона через промежуточный к афферентному;",0],["промежуточного нейрона через эфферентный к афферентному;",0],["афферентного нейрона через промежуточный к эфферентному;",1],["промежуточного нейрона через афферентный к эфферентному.",0]]},{"i":"2-33","s":2,"n":33,"q":"Возбуждение в нервных центрах проводится односторонне, что обусловлено ...","o":[["синаптической задержкой;",0],["низкой лабильностью;",0],["свойством химических синапсов проводить возбуждение в одном направлении;",1],["все ответы правильные.",0]]},{"i":"2-34","s":2,"n":34,"q":"Как называется способность нервного центра к восстановлению функций после повреждения части нейронов центра?","o":[["трансформация ритма возбуждений;",0],["пластичность;",1],["лабильность;",0],["утомляемость.",0]]},{"i":"2-35","s":2,"n":35,"q":"Пластичность нервного центра — это ...","o":[["его способность реагировать на длительное ритмическое раздражение;",0],["его способность модифицировать диапазон реализуемых реакций;",1],["повышение порога возбудимости;",0],["сохранение определенного уровня возбуждающего постсинаптического потенциала на нейронах центра.",0]]},{"i":"2-36","s":2,"n":36,"q":"Замедление проведения возбуждения через синапсы нервного центра обусловлено ...","o":[["синаптической задержкой;",1],["посттетанической потенциацией;",0],["пластичностью нервного центра;",0],["пролонгированием.",0]]},{"i":"2-37","s":2,"n":37,"q":"Какой лабильностью обладают нервные центры по сравнению с нервными волокнами?","o":[["более высокой;",0],["более низкой;",1],["такой же, как и нервные волокна;",0],["такой же, как и мышечные волокна.",0]]},{"i":"2-38","s":2,"n":38,"q":"Нервные центры являются ...","o":[["быстро утомляемыми;",1],["медленно утомляемыми;",0],["практически не утомляемыми;",0],["вообще не утомляемыми.",0]]},{"i":"2-39","s":2,"n":39,"q":"Какой чувствительностью обладают нервные центры к действию различных химических веществ?","o":[["низкой;",0],["практически нечувствительны;",0],["вообще нечувствительны;",0],["высокой.",1]]},{"i":"2-40","s":2,"n":40,"q":"Чем обусловлено возникновение в нервном центре пространственной суммации?","o":[["увеличением частоты следования импульсов по афферентному входу;",0],["высокой утомляемостью;",0],["односторонностью проведения возбуждения;",0],["одновременным возбуждением нескольких близко расположенных синапсов;",1],["все ответы правильные.",0]]},{"i":"2-41","s":2,"n":41,"q":"Чем обусловлено возникновение в нервном центре временной суммации?","o":[["одновременным возбуждением нескольких близко расположенных синапсов;",0],["увеличением частоты следования импульсов по афферентному входу;",1],["высокой утомляемостью;",0],["односторонним проведением возбуждения;",0],["все ответы правильные.",0]]},{"i":"2-42","s":2,"n":42,"q":"Что понимают под пролонгированием?","o":[["беспорядочное распространение возбуждения в ЦНС;",0],["направленное распространение возбуждения в ЦНС;",0],["увеличение времени импульсации на выходе из нервного центра по сравнению с длительностью раздражения;",1],["уменьшение числа импульсов на выходе из нервного центра по сравнению с длительностью раздражения.",0]]},{"i":"2-43","s":2,"n":43,"q":"Чем обусловлено явление, характеризующееся изменением количества нервных импульсов в эфферентных волокнах рефлекторной дуги по сравнению с афферентными?","o":[["рефлекторным последействием;",0],["трансформацией ритма в нервном центре;",1],["наличием доминантного очага возбуждения;",0],["посттетанической потенциацией.",0]]},{"i":"2-44","s":2,"n":44,"q":"Что понимают под реверберацией?","o":[["беспорядочное распространение возбуждения в ЦНС;",0],["увеличение или уменьшение числа импульсов в замкнутой нервной цепи;",0],["длительную циркуляцию нервных импульсов по замкнутой нервной цепи;",1],["все ответы правильные.",0]]},{"i":"2-45","s":2,"n":45,"q":"Благодаря чему один мотонейрон может получать импульсы от нескольких афферентных нейронов?","o":[["конвергенции;",1],["афферентному синтезу;",0],["последовательной суммации;",0],["дивергенции.",0]]},{"i":"2-46","s":2,"n":46,"q":"Как называется свойство, при котором эффект одновременного возбуждения двух близко расположенных нервных центров оказывается больше суммы их раздельных возбуждений?","o":[["афферентный синтез;",0],["трансформация;",0],["облегчение;",1],["мультипликация;",0],["иррадиация.",0]]},{"i":"2-47","s":2,"n":47,"q":"Как называется свойство, при котором эффект одновременного возбуждения двух близко расположенных нервных центров оказывается меньше суммы их раздельных возбуждений?","o":[["торможение;",0],["окклюзия;",1],["понижающая трансформация;",0],["конвергенция;",0],["отрицательная индукция.",0]]},{"i":"2-48","s":2,"n":48,"q":"Как называется процесс распространения возбуждения по определенной системе нейронов?","o":[["бессистемная иррадиация;",0],["направленная иррадиация;",1],["диффузная иррадиация;",0],["все ответы правильные.",0]]},{"i":"2-49","s":2,"n":49,"q":"Как называется процесс хаотичного распространения возбуждения, при котором координированная деятельность становится невозможной?","o":[["бессистемная иррадиация;",0],["диффузная иррадиация;",0],["все ответы правильные;",1],["ненаправленная иррадиация.",0]]},{"i":"2-50","s":2,"n":50,"q":"Первичное торможение развивается ...","o":[["без участия специфических тормозных нейронов;",0],["вследствие собственного возбуждения;",0],["при участии специфических тормозных нейронов, независимо от процесса возбуждения;",1],["все ответы правильные.",0]]},{"i":"2-51","s":2,"n":51,"q":"Какую роль играет торможение в работе нервных центров?","o":[["служит для замыкания рефлекторной дуги в ответ на раздражение;",0],["стимулирует работу нервных центров;",0],["выполняет охранительную, регулирующую и координирующую функции;",1],["обеспечивает объединение клеток ЦНС в нервные центры.",0]]},{"i":"2-52","s":2,"n":52,"q":"Кем было открыто явление центрального торможения?","o":[["А.А. Ухтомским;",0],["Ч. Шеррингтоном;",0],["И.М. Сеченовым;",1],["И.П. Павловым.",0]]},{"i":"2-53","s":2,"n":53,"q":"В чем проявляется развитие торможения в опыте Сеченова?","o":[["появлении судорог лапок;",0],["удлинении времени и исчезновении спинального рефлекса;",1],["урежении сердцебиений с последующей остановкой сердца;",0],["уменьшении частоты дыхания.",0]]},{"i":"2-54","s":2,"n":54,"q":"Что наблюдается при постановке опыта сеченовского торможения?","o":[["наличие возбуждающих влияний со стороны головного мозга на спинномозговые рефлексы;",0],["наличие тормозящих влияний со стороны головного мозга на спинномозговые рефлексы;",1],["наличие возбуждающих влияний спинного мозга на рефлекторную деятельность головного мозга;",0],["наличие тормозящих влияний спинного мозга на рефлекторную деятельность головного мозга.",0]]},{"i":"2-55","s":2,"n":55,"q":"При раздражении какого отдела мозга лягушки И.М. Сеченовым было открыто центральное торможение?","o":[["спинного мозга;",0],["продолговатого мозга;",0],["зрительных чертогов;",1],["коры головного мозга;",0],["мозжечка.",0]]},{"i":"2-56","s":2,"n":56,"q":"Для развития торможения в ЦНС необходимо все, кроме ...","o":[["медиатора;",0],["энергии АТФ;",0],["открытия хлорных каналов;",0],["открытия калиевых каналов;",0],["нарушения целостности нервного центра.",1]]},{"i":"2-57","s":2,"n":57,"q":"Как называется явление, при котором возбуждение одной мышцы сопровождается торможением центра мышцы-антагониста?","o":[["отрицательная индукция;",0],["окклюзия;",0],["облегчение;",0],["реципрокное торможение;",1],["утомление.",0]]},{"i":"2-58","s":2,"n":58,"q":"Какой физиологический процесс лежит в основе явления, при котором возбуждение прессорного отдела сосудодвигательного центра сопровождается угнетением его депрессорного отдела?","o":[["дивергенция;",0],["реципрокное торможение;",1],["конвергенция;",0],["трансформация ритма;",0],["суммация.",0]]},{"i":"2-59","s":2,"n":59,"q":"В каком состоянии находится мембрана нейрона при развитии пессимального торможения?","o":[["статической поляризации;",0],["устойчивой длительной деполяризации;",1],["гиперполяризации;",0],["кратковременной деполяризации.",0]]},{"i":"2-60","s":2,"n":60,"q":"Возникновение пессимального торможения происходит ...","o":[["при низкой частоте импульсов;",0],["участии тормозных медиаторов;",0],["увеличении частоты импульсов;",1],["участии вставочных тормозных нейронов.",0]]},{"i":"2-61","s":2,"n":61,"q":"Кем было открыто явление пессимального торможения?","o":[["Ч. Шеррингтоном;",0],["И.М. Сеченовым;",0],["Н.Е. Введенским;",1],["И.П. Павловым;",0],["А.А. Ухтомским.",0]]},{"i":"2-62","s":2,"n":62,"q":"Как называется торможение нейронов собственными импульсами, поступающими по коллатералям аксона к тормозным клеткам?","o":[["вторичное;",0],["реципрокное;",0],["поступательное;",0],["возвратное;",1],["латеральное.",0]]},{"i":"2-63","s":2,"n":63,"q":"В каких синапсах развивается пресинаптическое торможение?","o":[["в аксосоматических;",0],["сомато-соматических;",0],["аксо-аксональных;",1],["аксодендритических.",0]]},{"i":"2-64","s":2,"n":64,"q":"Механизм пресинаптического торможения преимущественно связан ...","o":[["с длительной деполяризацией;",1],["гиперполяризацией;",0],["работой Na⁺/K⁺-насоса;",0],["работой Ca²⁺-насоса.",0]]},{"i":"2-65","s":2,"n":65,"q":"Первичное торможение развивается ...","o":[["без участия специфических тормозных нейронов;",0],["вследствие собственного возбуждения;",0],["при участии специфических тормозных нейронов, независимо от процесса возбуждения;",1],["все ответы правильные.",0]]},{"i":"2-66","s":2,"n":66,"q":"Вторичное торможение развивается ...","o":[["без участия специфических тормозных нейронов;",0],["вследствие сильного возбуждения;",0],["вследствие длительной, стойкой деполяризации мембраны;",0],["все ответы правильные.",1]]},{"i":"2-67","s":2,"n":67,"q":"Кто открыл постсинаптическое торможение?","o":[["Д. Экклс;",1],["И.П. Павлов;",0],["А.А. Ухтомский;",0],["И.М. Сеченов;",0],["Ч. Шеррингтон.",0]]},{"i":"2-68","s":2,"n":68,"q":"Какие ионы определяют возникновение тормозного постсинаптического потенциала?","o":[["натрия;",0],["натрия и хлора;",0],["кальция;",0],["калия и хлора.",1]]},{"i":"2-69","s":2,"n":69,"q":"Возбуждающий постсинаптический потенциал является следствием локальной ...","o":[["гиперполяризации;",0],["поляризации;",0],["деполяризации;",1],["все ответы правильные.",0]]},{"i":"2-70","s":2,"n":70,"q":"ГАМК-ергические нейроны ...","o":[["способны вызывать пресинаптическое торможение;",0],["способны вызывать постсинаптическое торможение;",0],["не блокируются стрихнином;",0],["блокируются столбнячным токсином;",0],["все ответы правильные.",1]]},{"i":"2-71","s":2,"n":71,"q":"Глицинергические нейроны ...","o":[["способны вызывать только пресинаптическое торможение;",0],["способны вызывать постсинаптическое торможение;",1],["не блокируются стрихнином;",0],["все ответы правильные.",0]]},{"i":"2-72","s":2,"n":72,"q":"Глицин увеличивает проницаемость постсинаптической мембраны для ионов ...","o":[["калия;",0],["хлора;",1],["натрия;",0],["кальция;",0],["все ответы правильные.",0]]},{"i":"2-73","s":2,"n":73,"q":"ГАМК может увеличивать проницаемость постсинаптической мембраны только для ионов ...","o":[["калия;",0],["хлора;",0],["натрия или кальция;",0],["калия или кальция;",0],["калия или натрия;",0],["калия или хлора.",1]]},{"i":"2-74","s":2,"n":74,"q":"Доминанта — это ...","o":[["господствующий очаг возбуждения соответствующих нервных образований;",1],["господствующий очаг торможения соответствующих нервных образований;",0],["удлинение ответа из нервного центра по сравнению с его кратковременным раздражением;",0],["смена возбуждения торможением;",0],["все ответы правильные.",0]]},{"i":"2-75","s":2,"n":75,"q":"Кто впервые сформулировал принцип доминанты?","o":[["Н.Е. Введенский;",0],["И.П. Павлов;",0],["А.А. Ухтомский;",1],["И.М. Сеченов;",0],["Ч. Шеррингтон.",0]]},{"i":"2-76","s":2,"n":76,"q":"Какими свойствами обладает доминантный очаг?","o":[["повышенной возбудимостью;",0],["инертностью;",0],["все ответы правильные;",1],["способностью к суммации субдоминантных возбуждений;",0],["способностью тормозить субдоминантные очаги возбуждения.",0]]},{"i":"2-77","s":2,"n":77,"q":"Возникновение доминантного очага в ЦНС играет ...","o":[["положительную роль;",0],["отрицательную роль;",0],["как положительную, так и отрицательную роль.",1]]},{"i":"2-78","s":2,"n":78,"q":"Что лежит в основе принципа общего конечного пути?","o":[["морфологическое преобладание афферентных нейронов над эфферентными;",0],["конкурентная борьба между различными афферентными возбуждениями, одновременно приходящими к одному эфферентному нейрону;",0],["мотонейрон является конечным звеном любой рефлекторной двигательной реакции;",0],["все ответы правильные.",1]]},{"i":"2-79","s":2,"n":79,"q":"Индукция — это ...","o":[["смена возбуждения торможением;",0],["смена торможения возбуждением;",0],["один из принципов координационной деятельности ЦНС;",0],["все ответы правильные.",1]]},{"i":"2-80","s":2,"n":80,"q":"В чем заключается роль звена обратной афферентации?","o":[["в морфологическом соединении нервного центра с эффектором;",0],["оценке результата рефлекса;",1],["распространении возбуждения от афферентного звена к эфферентному;",0],["морфологическом соединении нервного центра и афферентного звена.",0]]},{"i":"2-81","s":2,"n":81,"q":"Что является системообразующим фактором в функциональной системе П.К. Анохина?","o":[["гуморальная регуляция;",0],["нервная регуляция;",0],["все ответы правильные;",0],["полезный приспособительный результат.",1]]},{"i":"2-82","s":2,"n":82,"q":"О чем гласит закон Белла – Мажанди?","o":[["эфферентные волокна покидают спинной мозг через задние корешки, а афферентные волокна вступают в спинной мозг через передние корешки;",0],["афферентные волокна покидают спинной мозг через задние корешки, а эфферентные волокна вступают в спинной мозг через передние корешки;",0],["афферентные волокна покидают спинной мозг через передние корешки, а эфферентные волокна вступают в спинной мозг через задние корешки;",0],["афферентные волокна вступают в спинной мозг через задние корешки, а эфферентные волокна выходят из него через передние корешки.",1]]},{"i":"2-83","s":2,"n":83,"q":"Какие корешки спинного мозга перерезаны у животного, если у него отмечается полное выключение двигательных реакций справа и сохранение всех видов чувствительности с обеих сторон?","o":[["передние корешки слева;",0],["задние корешки справа;",0],["передние корешки справа;",1],["задние корешки слева;",0],["передние и задние корешки справа.",0]]},{"i":"2-84","s":2,"n":84,"q":"Какие корешки спинного мозга перерезаны у животного, если у него отмечается полное выключение двигательных реакций слева и сохранение всех видов чувствительности с обеих сторон?","o":[["передние корешки слева;",1],["задние корешки слева;",0],["передние корешки справа;",0],["задние корешки справа;",0],["передние и задние корешки слева.",0]]},{"i":"2-85","s":2,"n":85,"q":"Миостатические рефлексы — это ...","o":[["кожные рефлексы;",0],["надкостничные рефлексы;",0],["висцеромоторные рефлексы;",0],["рефлексы, связанные с растяжением мышцы.",1]]},{"i":"2-86","s":2,"n":86,"q":"На мотонейроны, иннервирующие мышцы туловища и проксимальные мышцы конечностей, оказывают стимулирующее влияние преимущественно ...","o":[["руброспинальные и пирамидные тракты;",0],["руброспинальные и вестибулоспинальные тракты;",0],["вестибулоспинальные и пирамидные тракты;",0],["ретикулоспинальные и пирамидные тракты;",0],["ретикулоспинальные и вестибулоспинальные тракты;",1],["ретикулоспинальные и руброспинальные тракты.",0]]},{"i":"2-87","s":2,"n":87,"q":"На мотонейроны, иннервирующие дистальные мышцы конечностей, оказывают стимулирующее влияние преимущественно ...","o":[["ретикулоспинальные и вестибулоспинальные тракты;",0],["руброспинальные и вестибулоспинальные тракты;",0],["руброспинальные и пирамидные тракты;",1],["вестибулоспинальные и пирамидные тракты;",0],["ретикулоспинальные и пирамидные тракты;",0],["ретикулоспинальные и руброспинальные тракты.",0]]},{"i":"2-88","s":2,"n":88,"q":"Синапсы на экстензорных α-мотонейронах образуют преимущественно ...","o":[["пирамидные тракты;",0],["руброспинальные тракты;",0],["ретикулоспинальные тракты;",0],["вестибулоспинальные тракты;",1],["все перечисленные тракты в одинаковой степени.",0]]},{"i":"2-89","s":2,"n":89,"q":"Коленный рефлекс возникает при ударе молоточка ...","o":[["по сухожилию четырехглавой мышцы бедра ниже надколенника;",1],["сухожилию четырехглавой мышцы бедра выше надколенника;",0],["надколеннику;",0],["четырехглавой мышце бедра.",0]]},{"i":"2-90","s":2,"n":90,"q":"У какого животного в эксперименте наблюдается резкое ослабление мышечного тонуса?","o":[["диэнцефалического;",0],["таламического;",0],["мезэнцефалического;",0],["спинального;",1],["бульбарного.",0]]},{"i":"2-91","s":2,"n":91,"q":"При спинальном шоке после периода арефлексии, в первую очередь восстанавливаются ...","o":[["вегетативные рефлексы;",0],["рефлексы произвольного мочеиспускания;",0],["рефлексы произвольной дефекации;",0],["соматические двигательные рефлексы.",1]]},{"i":"2-92","s":2,"n":92,"q":"Тяжесть течения спинального шока зависит ...","o":[["от уровня повреждения спинного мозга;",0],["вида животного;",0],["от степени повреждения спинного мозга;",0],["все ответы правильные.",1]]},{"i":"2-93","s":2,"n":93,"q":"Что произойдет с мышечным тонусом после перерезки спинного мозга между четвертым и пятым шейными сегментами?","o":[["практически не изменится;",0],["исчезнет;",0],["значительно уменьшится;",1],["усилится тонус разгибателей.",0]]},{"i":"2-94","s":2,"n":94,"q":"Что произойдет с контрактильным тонусом после перерезки задних корешков спинного мозга?","o":[["практически не изменится;",0],["исчезнет;",1],["усилится тонус разгибателей;",0],["значительно уменьшится.",0]]},{"i":"2-95","s":2,"n":95,"q":"Что произойдет с контрактильным мышечным тонусом после перерезки передних корешков спинного мозга?","o":[["исчезнет;",1],["практически не изменится;",0],["тонус разгибателей усилится;",0],["значительно уменьшится.",0]]},{"i":"2-96","s":2,"n":96,"q":"Что такое мышечные веретена?","o":[["интерорецепторы;",0],["рецепторы растяжения мышцы;",1],["рецепторы сухожилий;",0],["все ответы правильные.",0]]},{"i":"2-97","s":2,"n":97,"q":"Какую функцию выполняют экстрафузальные мышечные волокна?","o":[["рецепторную;",0],["интеграционную;",0],["все ответы правильные;",0],["сократительную.",1]]},{"i":"2-98","s":2,"n":98,"q":"Где располагаются рецепторы Гольджи?","o":[["в сухожилиях;",1],["ядерной сумке интрафузальных мышечных волокон;",0],["сократительных элементах интрафузальных мышечных волокон;",0],["среди экстрафузальных мышечных волокон.",0]]},{"i":"2-99","s":2,"n":99,"q":"Где располагаются чувствительные окончания первичных афферентов мышечного веретена?","o":[["в дистальных отделах интрафузальных волокон;",0],["центральной части интрафузальных волокон;",1],["среди экстрафузальных мышечных волокон;",0],["в сухожилиях мышц.",0]]},{"i":"2-100","s":2,"n":100,"q":"Какие мышечные волокна участвуют в рецепции длины и степени растяжения мышцы?","o":[["белые;",0],["интрафузальные;",1],["красные;",0],["экстрафузальные;",0],["парафузальные.",0]]},{"i":"2-101","s":2,"n":101,"q":"Возбуждение гамма-мотонейронов сопровождается ...","o":[["сокращением белых мышечных волокон;",0],["расслаблением экстрафузальных мышечных волокон;",0],["сокращением интрафузальных мышечных волокон;",1],["все ответы правильные.",0]]},{"i":"2-102","s":2,"n":102,"q":"К чему приведет возбуждение рецепторов Гольджи?","o":[["к сокращению белых мышечных волокон;",0],["сокращению интрафузальных мышечных волокон;",0],["расслаблению экстрафузальных мышечных волокон;",1],["сокращению экстрафузальных мышечных волокон.",0]]},{"i":"2-103","s":2,"n":103,"q":"К чему приведет возбуждение альфа-мотонейронов?","o":[["к сокращению интрафузальных мышечных волокон;",0],["сокращению белых мышечных волокон;",0],["сокращению экстрафузальных мышечных волокон;",1],["расслаблению экстрафузальных мышечных волокон.",0]]},{"i":"2-104","s":2,"n":104,"q":"Рефлекторные реакции какого отдела ЦНС имеют непосредственное отношение к поддержанию позы, жеванию, глотанию пищи, секреции пищеварительных желез, дыханию, деятельности сердца, регуляции тонуса сосудов?","o":[["среднего мозга;",0],["таламуса;",0],["заднего мозга;",1],["спинного мозга.",0]]},{"i":"2-105","s":2,"n":105,"q":"Почему жизненно необходимо нормальное функционирование продолговатого мозга?","o":[["в нем располагаются центры тонических рефлексов;",0],["в нем располагаются дыхательный и сердечно-сосудистый центры;",1],["в нем располагаются центры регуляции эмоций;",0],["продолговатый мозг регулирует все функции организма.",0]]},{"i":"2-106","s":2,"n":106,"q":"Сенсорная функция среднего мозга проявляется ...","o":[["в первичном анализе информации, поступающей от зрительных и слуховых рецепторов;",0],["вторичном анализе информации, поступающей от зрительных и слуховых рецепторов;",0],["первичном центральном анализе информации, поступающей от зрительных рецепторов, и вторичном центральном анализе информации — от слуховых;",1],["первичном анализе информации, поступающей от проприорецепторов туловища.",0]]},{"i":"2-107","s":2,"n":107,"q":"Какая основная функция четверохолмия среднего мозга?","o":[["регуляция гомеостаза всех вегетативных функций;",0],["осуществление ориентировочных реакций на слуховые и зрительные раздражители;",1],["регуляция мышечного тонуса;",0],["участие в механизмах памяти.",0]]},{"i":"2-108","s":2,"n":108,"q":"Сторожевой рефлекс осуществляется при обязательном участии ядер ...","o":[["гипоталамуса;",0],["таламуса;",0],["четверохолмий среднего мозга;",1],["моторной зоны коры.",0]]},{"i":"2-109","s":2,"n":109,"q":"Где в ЦНС локализуется повреждение, если отсутствует зрачковый рефлекс на свет?","o":[["средний мозг;",1],["спинной мозг;",0],["промежуточный мозг;",0],["кора больших полушарий.",0]]},{"i":"2-110","s":2,"n":110,"q":"Какая основная функция черного вещества среднего мозга?","o":[["участие в сложной координации движений и регуляции тонуса мышц;",1],["участие в механизмах памяти;",0],["регуляция биоритмов;",0],["центр болевой чувствительности.",0]]},{"i":"2-111","s":2,"n":111,"q":"Рефлекторные реакции какого отдела ЦНС имеют непосредственное отношение к осуществлению ориентировочных зрительных и слуховых рефлексов («сторожевого рефлекса»)?","o":[["заднего мозга;",0],["таламуса;",0],["среднего мозга;",1],["мозжечка;",0],["спинного мозга.",0]]},{"i":"2-112","s":2,"n":112,"q":"Как называется вид мышечного тонуса, возникающего при перерезке среднего мозга ниже уровня красного ядра?","o":[["нормальный;",0],["контрактильный;",1],["пластический;",0],["ослабленный.",0]]},{"i":"2-113","s":2,"n":113,"q":"Что возникает у животного после перерезки ствола мозга ниже уровня красных ядер и как при этом изменяется тонус мышц-разгибателей?","o":[["децеребрационная ригидность, тонус мышц-разгибателей резко повышается;",1],["децеребрационная ригидность, тонус мышц-разгибателей резко снижается;",0],["денервация, тонус мышц-разгибателей резко повышается;",0],["мышечная атрофия, тонус мышц-разгибателей резко повышается.",0]]},{"i":"2-114","s":2,"n":114,"q":"Как называются рефлексы, обеспечивающие равновесие при изменении скорости и направления движения?","o":[["статические;",0],["статокинетические;",1],["кинетические;",0],["вегетативные.",0]]},{"i":"2-115","s":2,"n":115,"q":"«Лифтные» рефлексы относятся ...","o":[["к статокинетическим;",1],["позно-тоническим;",0],["выпрямительным;",0],["статическим.",0]]},{"i":"2-116","s":2,"n":116,"q":"В коре мозжечка ...","o":[["корзинчатые клетки — возбуждающие, все остальные — тормозные;",0],["все клетки являются тормозными;",0],["клетки зерна — возбуждающие, все остальные — тормозные;",1],["все клетки являются возбуждающими;",0],["грушевидные клетки — возбуждающие, все остальные — тормозные.",0]]},{"i":"2-117","s":2,"n":117,"q":"При повреждении мозжечка не наблюдается ...","o":[["нарушения координации движений;",0],["нарушения коленного рефлекса;",0],["потери сознания;",1],["изменения мышечного тонуса;",0],["вегетативных расстройств.",0]]},{"i":"2-118","s":2,"n":118,"q":"Поражение какого отдела ЦНС предполагается, если у пациента наблюдаются атаксия, атония, астазия, адиадохокинез, асинергия, тремор?","o":[["таламуса;",0],["спинного мозга;",0],["продолговатого мозга;",0],["мозжечка.",1]]},{"i":"2-119","s":2,"n":119,"q":"Какие симптомы включает триада Лючиани?","o":[["атаксия, асинергия, астения;",0],["атаксия, астения, адиадохокинез;",0],["атония, астения, астазия.",1]]},{"i":"2-120","s":2,"n":120,"q":"Атония как симптом удаления мозжечка по Лючеани — это ...","o":[["повышение мышечного тонуса;",0],["непроизвольное повышение или понижение мышечного тонуса;",0],["ослабление мышечного тонуса.",1]]},{"i":"2-121","s":2,"n":121,"q":"Специфические ретикулоспинальные пути ...","o":[["тормозят флексорные и экстензорные мотонейроны;",0],["тормозят флексорные и активируют экстензорные мотонейроны;",0],["активируют флексорные и тормозят экстензорные мотонейроны;",1],["активируют флексорные и экстензорные мотонейроны.",0]]},{"i":"2-122","s":2,"n":122,"q":"Неспецифические ретикулоспинальные пути могут передавать ...","o":[["только активирующие влияния на все спинальные мотонейроны;",0],["как активирующие, так и тормозные влияния на все спинальные мотонейроны;",1],["только тормозные влияния на все спинальные мотонейроны;",0],["нет правильного ответа.",0]]},{"i":"2-123","s":2,"n":123,"q":"Какая из указанных структур ЦНС осуществляет активирующее влияние на кору больших полушарий и координирует рефлекторную деятельность спинного мозга?","o":[["стриопаллидарная система;",0],["гипоталамус;",0],["ретикулярная формация;",1],["подкорковые ядра.",0]]},{"i":"2-124","s":2,"n":124,"q":"Таламус является ...","o":[["регулятором всех двигательных функций;",0],["регулятором мышечного тонуса;",0],["коллектором афферентных путей, высшим центром болевой чувствительности;",1],["регулятором гомеостаза.",0]]},{"i":"2-125","s":2,"n":125,"q":"К ассоциативным ядрам таламуса относятся ...","o":[["центральная и интраламинарная группы;",0],["вентробазальный комплекс, ядра латерального и медиального коленчатых тел;",0],["передняя, медиальная и задняя группы;",1],["вентральная группа.",0]]},{"i":"2-126","s":2,"n":126,"q":"К моторным ядрам таламуса относят ...","o":[["латеральную группу;",0],["заднюю группу;",0],["медиальную группу;",0],["переднюю группу;",0],["вентральную группу;",1],["центральную группу.",0]]},{"i":"2-127","s":2,"n":127,"q":"Медиальные коленчатые тела передают импульсы в корковый конец ...","o":[["зрительного анализатора;",0],["кожного анализатора;",0],["слухового анализатора;",1],["двигательного анализатора;",0],["болевого анализатора.",0]]},{"i":"2-128","s":2,"n":128,"q":"Где локализуются центры насыщения?","o":[["в медиальной группе ядер гипоталамуса;",1],["латеральной группе ядер гипоталамуса;",0],["передней группе ядер гипоталамуса;",0],["задней группе ядер гипоталамуса.",0]]},{"i":"2-129","s":2,"n":129,"q":"Где локализуются центры голода?","o":[["в медиальной группе ядер гипоталамуса;",0],["латеральной группе ядер гипоталамуса;",1],["задней группе ядер гипоталамуса;",0],["передней группе ядер гипоталамуса.",0]]},{"i":"2-130","s":2,"n":130,"q":"Трофотропная функция гипоталамуса обеспечивается ...","o":[["задней и лотеральной группой ядер;",0],["задней и медиальной группой ядер;",0],["только задней группой ядер;",0],["только медиальной группой ядер;",0],["преоптической и передней группой ядер;",1],["только латеральной группой ядер.",0]]},{"i":"2-131","s":2,"n":131,"q":"Где располагаются «центры удовольствия»?","o":[["в передней области гипоталамуса;",0],["задней области гипоталамуса;",1],["преоптической области гипоталамуса;",0],["медиальной области гипоталамуса.",0]]},{"i":"2-132","s":2,"n":132,"q":"В эксперименте на сытом животном пищевое поведение (поиск и поедание пищи) вызывают раздражением ...","o":[["латеральной области гипоталамуса;",1],["каудальной части продолговатого мозга;",0],["коры мозжечка;",0],["неспецифических ядер таламуса;",0],["двигательной зоны коры больших полушарий.",0]]},{"i":"2-133","s":2,"n":133,"q":"Возбуждение ядер передней группы гипоталамуса вызывают в иннервируемых органах ...","o":[["симпатические эффекты;",0],["смешанные эффекты: симпатические и парасимпатические;",0],["парасимпатические эффекты.",1]]},{"i":"2-134","s":2,"n":134,"q":"Возбуждение ядер задней группы гипоталамуса вызывают в работе органов ...","o":[["парасимпатические эффекты;",0],["симпатические эффекты;",1],["смешанные эффекты: симпатические и парасимпатические.",0]]},{"i":"2-135","s":2,"n":135,"q":"Гипоталамус является одним из центров регуляции цикла бодрствование–сон, при этом бодрствование активирует ...","o":[["задний гипоталамус;",1],["передний гипоталамус;",0],["медиальный гипоталамус;",0],["латеральный гипоталамус.",0]]},{"i":"2-136","s":2,"n":136,"q":"Какая из функций стриопаллидарной системы является наиболее важной?","o":[["регуляция тонуса мышц;",0],["регуляция реакций организма на восприятие раздражений (соматических, слуховых, зрительных);",0],["регуляция вегетативных функций;",0],["участие в формировании, хранении и реализации сложных двигательных программ и автоматизированных навыков.",1]]},{"i":"2-137","s":2,"n":137,"q":"Преимущественно каким действием обладает неостриатум?","o":[["возбуждающим;",0],["тормозным;",1],["в одинаковой степени как возбуждающим, так и тормозным.",0]]},{"i":"2-138","s":2,"n":138,"q":"Преимущественно каким действием обладает палеостриатум?","o":[["тормозным;",0],["в одинаковой степени как возбуждающим, так и тормозным;",0],["возбуждающим.",1]]},{"i":"2-139","s":2,"n":139,"q":"Какие из нижеперечисленных функций обеспечивает большой круг Пейпеца?","o":[["агрессивно-оборонительное поведение;",0],["процессы обучения и памяти;",1],["пищевое поведение;",0],["сексуальные формы поведения.",0]]},{"i":"2-140","s":2,"n":140,"q":"Какие из перечисленных структур являются центральными звеньями лимбической системы?","o":[["обонятельная луковица, передние ядра таламуса;",0],["таламус, свод, септальная область;",0],["гиппокамп, миндалина, сводчатая извилина;",1],["обонятельный тракт, крючок, поясная извилина.",0]]},{"i":"2-141","s":2,"n":141,"q":"Какие функциональные зоны выделяют в коре больших полушарий?","o":[["только сенсорные;",0],["только моторные;",0],["моторные, сенсорные, ассоциативные;",1],["моторные и сенсорные.",0]]},{"i":"2-142","s":2,"n":142,"q":"Каковы последствия повреждения у человека прецентральной извилины коры головного мозга?","o":[["нарушается чувствительность;",0],["нарушаются произвольные движения;",1],["нарушается обоняние;",0],["нарушаются зрительные функции;",0],["выпадает болевая и температурная чувствительность.",0]]},{"i":"2-143","s":2,"n":143,"q":"Функции какой зоны коры будут нарушаться при обширном кровоизлиянии в область затылочных долей головного мозга?","o":[["первичной слуховой;",0],["первичной обонятельной;",0],["первичной соматосенсорной;",0],["первичной зрительной;",1],["первичной моторной.",0]]},{"i":"2-144","s":2,"n":144,"q":"Функции какой зоны коры будут нарушены в первую очередь при кровоизлиянии в область височных долей головного мозга?","o":[["первичной слуховой;",1],["первичной зрительной;",0],["первичной соматосенсорной;",0],["первичной моторной.",0]]},{"i":"2-145","s":2,"n":145,"q":"Кто из приведенных ученых внес наибольший вклад в изучение физиологии вегетативной нервной системы?","o":[["И.А. Булыгин;",1],["И.П. Павлов;",0],["И.М. Сеченов;",0],["Н.Е. Введенский;",0],["П.К. Анохин.",0]]},{"i":"2-146","s":2,"n":146,"q":"В чем различие между понятиями «автономная нервная система» и «вегетативная нервная система»?","o":[["автономная нервная система является частью соматической;",0],["автономная нервная система является частью вегетативной;",0],["вегетативная нервная система является частью автономной;",0],["различий нет.",1]]},{"i":"2-147","s":2,"n":147,"q":"В каком из указанных отделов ЦНС не располагаются центры парасимпатического отдела вегетативной нервной системы?","o":[["мезенцефальном;",0],["бульбарном;",0],["сакральном;",0],["грудном и поясничном.",1]]},{"i":"2-148","s":2,"n":148,"q":"Где находятся сегментарные центры симпатического отдела автономной нервной системы?","o":[["в бульбарном отделе ЦНС;",0],["сакральном отделе спинного мозга;",0],["тораколюмбальном отделе спинного мозга;",1],["гипоталамусе;",0],["шейном отделе спинного мозга.",0]]},{"i":"2-149","s":2,"n":149,"q":"Какие из перечисленных центров относятся к сегментарным центрам парасимпатического отдела вегетативной нервной системы?","o":[["тораколюмбальный;",0],["сакральный и тораколюмбальный;",0],["бульбарный и тораколюмбальный;",0],["бульбарный и сакральный.",1]]},{"i":"2-150","s":2,"n":150,"q":"Где локализуются в спинном мозге преганглионарные нейроны вегетативной нервной системы?","o":[["в задних рогах спинного мозга;",0],["спинномозговых ганглиях;",0],["только в передних рогах спинного мозга;",0],["боковых рогах спинного мозга.",1]]},{"i":"2-151","s":2,"n":151,"q":"В каких взаимоотношениях находятся между собой симпатический и парасимпатический отделы вегетативной нервной системы?","o":[["полного синергизма;",0],["полного антагонизма;",0],["относительного антагонизма и синергизма.",1]]},{"i":"2-152","s":2,"n":152,"q":"Какой из отделов вегетативной нервной системы оказывает на тот или иной орган всегда строго однотипное влияние?","o":[["парасимпатический;",0],["симпатический;",1],["симпатический и парасимпатический;",0],["никакой.",0]]},{"i":"2-153","s":2,"n":153,"q":"Какой из отделов вегетативной нервной системы может оказывать на один и тот же орган двоякое влияние?","o":[["симпатический;",0],["симпатический и парасимпатический;",0],["никакой;",0],["парасимпатический.",1]]},{"i":"2-154","s":2,"n":154,"q":"Какое влияние оказывают симпатические нервы на тонус сосудов сердца?","o":[["повышают;",0],["снижают;",1],["не влияют.",0]]},{"i":"2-155","s":2,"n":155,"q":"Резкое усиление белого дермографизма отражает ...","o":[["преобладание преимущественно парасимпатических влияний;",0],["преобладание преимущественно симпатических влияний;",1],["оба ответа правильные.",0]]},{"i":"2-156","s":2,"n":156,"q":"Резкое усиление красного дермографизма отражает ...","o":[["преобладание преимущественно симпатических влияний;",0],["преобладание преимущественно парасимпатических влияний;",1],["оба ответа правильные.",0]]},{"i":"2-157","s":2,"n":157,"q":"Какое влияние оказывает симпатический отдел вегетативной нервной системы на ацинусы и протокислюнные железы?","o":[["усиление секреции менее концентрированной слюны;",0],["увеличение объема секреции слюны;",0],["усиление секреции более концентрированной слюны;",1],["все ответы правильные.",0]]},{"i":"2-158","s":2,"n":158,"q":"Какое влияние оказывает парасимпатический отдел вегетативной нервной системы на ацинусы и протокислюнные железы?","o":[["усиление секреции более концентрированной слюны;",0],["торможение секреции слюны;",0],["усиление секреции менее концентрированной слюны;",1],["все ответы правильные.",0]]},{"i":"2-159","s":2,"n":159,"q":"Какую функцию выполняют вегетативные ганглии?","o":[["обеспечивают передачу возбуждения с преганглионарных волокон на постганглионарные;",0],["рефлекторную (в нем могут замыкаться периферические рефлекторные дуги);",0],["транзиторную (через ганглий могут проходить транзитом афферентные и эфферентные волокна);",0],["обладают свойствами нервных центров;",0],["все ответы правильные.",1]]},{"i":"2-160","s":2,"n":160,"q":"Как рассчитывается вегетативный индекс Кердо?","o":[["АД/ЧСС · 100 %;",0],["(1 – АДсист/ЧСС) · 100 %;",0],["(1 – АДдиаст/ЧСС) · 100 %;",1],["ЧСС/АДдиаст · 100 %.",0]]},{"i":"2-161","s":2,"n":161,"q":"Что показывает индекс напряжения по Р.М. Баевскому?","o":[["тип гемодинамики;",0],["тип дыхания;",0],["соотношение между симпатическим и парасимпатическим тонусами;",1],["все ответы правильные.",0]]},{"i":"2-162","s":2,"n":162,"q":"Основным медиатором постганглионарных волокон симпатического отдела вегетативной нервной системы преимущественно является ...","o":[["ацетилхолин;",0],["адреналин;",0],["норадреналин;",1],["гистамин.",0]]},{"i":"2-163","s":2,"n":163,"q":"Медиатором парасимпатического отдела вегетативной нервной системы преимущественно является ...","o":[["норадреналин;",0],["адреналин;",0],["ацетилхолин;",1],["гистамин.",0]]},{"i":"2-164","s":2,"n":164,"q":"Какие рецепторы находятся в синапсах, образованных окончаниями преганглионарных вегетативных волокон?","o":[["М-холинорецепторы;",0],["α-адренорецепторы;",0],["β-адренорецепторы;",0],["Н-холинорецепторы;",1],["α- и β-адренорецепторы.",0]]},{"i":"2-165","s":2,"n":165,"q":"Какие рецепторы находятся в синапсах, образованных окончаниями постганглионарных парасимпатических волокон?","o":[["Н-холинорецепторы;",0],["α-адренорецепторы;",0],["М-холинорецепторы;",1],["β-адренорецепторы;",0],["α- и β-адренорецепторы.",0]]},{"i":"2-166","s":2,"n":166,"q":"Какие основные типы рецепторов находятся в синапсах, образованных окончаниями постганглионарных симпатических волокон?","o":[["М-холинорецепторы;",0],["Н-холинорецепторы;",0],["α-адренорецепторы;",0],["β-адренорецепторы;",0],["α- или β-адренорецепторы.",1]]},{"i":"2-167","s":2,"n":167,"q":"Медиатор вегетативной нервной системы ацетилхолин по сравнению с аналогичным медиатором соматической нервной системы действует ...","o":[["более кратко;",0],["более длительно;",1],["одинаково.",0]]},{"i":"2-168","s":2,"n":168,"q":"В чем заключается суть феномена Орбели – Гинецинского?","o":[["в снижении работоспособности и возбудимости утомленной мышцы под влиянием раздражения симпатических волокон;",0],["повышении работоспособности и возбудимости утомленной скелетной мышцы под влиянием раздражения симпатических нервов;",1],["атрофии скелетной мышцы;",0],["развитии пессимума частоты и силы раздражения.",0]]},{"i":"2-169","s":2,"n":169,"q":"Аксон-рефлексы — это рефлексы вегетативной нервной системы, у которых передача возбуждения осуществляется ...","o":[["с рецепторного нейрона на эфферентный;",0],["эфферентного нейрона на вставочный;",0],["одной ветви аксона на другую;",1],["вегетативного нейрона на эфферентный.",0]]},{"i":"2-170","s":2,"n":170,"q":"Рефлекс Бабинского наблюдается при механическом раздражении подошвы стопы и проявляется ...","o":[["сгибанием большого пальца и веерообразным расхождением остальных пальцев ноги;",0],["сгибанием всех пальцев ноги;",0],["разгибанием всех пальцев ноги;",0],["разгибанием большого пальца и веерообразным расхождением остальных пальцев ноги.",1]]},{"i":"2-171","s":2,"n":171,"q":"Метасимпатическая нервная система ...","o":[["обладает относительной независимостью;",0],["расположена в стенке внутренних органов;",0],["может управлять деятельностью внутренних органов при помощи периферических рефлекторных дуг;",0],["все ответы правильные.",1]]},{"i":"2-172","s":2,"n":172,"q":"При старении может наблюдаться ...","o":[["увеличение латентного периода рефлекса;",0],["увеличение длительности вегетативного рефлекса;",0],["отсутствие рефлекса Даньини – Ашнера;",0],["отсутствие ахиллова рефлекса;",0],["все ответы правильные.",1]]},{"i":"2-173","s":2,"n":173,"q":"Возникновение психической депрессии у пожилых людей обусловлено снижением образования ...","o":[["в базальных ядрах дофамина;",0],["стволовых структурах серотонина;",0],["стволовых структурах норадреналина;",0],["все ответы правильные.",1]]},{"i":"2-174","s":2,"n":174,"q":"В процессе старения в нервах могут наблюдаться ...","o":[["дегенеративные изменения;",0],["сегментарная димиелинизация;",0],["разрастание соединительной ткани;",0],["снижение скорости проведения возбуждения;",0],["все ответы правильные.",1]]},{"i":"2-175","s":2,"n":175,"q":"Нарушения в двигательной сфере у пожилых людей обусловлены в первую очередь снижением ...","o":[["в гипоталамусе гомованилиновой кислоты и ацетилхолина;",0],["базальных ядрах дофамина;",1],["стволовых структурах серотонина;",0],["стволовых структурах норадреналина;",0],["все ответы правильные.",0]]},{"i":"2-176","s":2,"n":176,"q":"В процессе старения может снижаться синтез ацетилхолина ...","o":[["в коре головного мозга;",0],["стриатуме;",0],["гиппокампе;",0],["мозжечке;",0],["все ответы правильные.",1]]},{"i":"2-177","s":2,"n":177,"q":"Какой метод позволяет регистрировать электрическую активность глубоко лежащих структур головного мозга?","o":[["рентгенографический;",0],["электроэнцефалографический;",0],["электромиографический;",0],["компьютерной томографии;",0],["магнитоэнцефалографический.",1]]},{"i":"2-178","s":2,"n":178,"q":"Какой метод позволяет неинвазивно регистрировать интенсивность обмена и распределение различных веществ в нервной системе?","o":[["рентгенография;",0],["электроэнцефалография;",0],["позитронная эмиссионная томография;",1],["магнитоэнцефалография.",0]]},{"i":"2-179","s":2,"n":179,"q":"Какие методы позволяют неинвазивно регистрировать интенсивность кровотока в головном мозге?","o":[["реоэнцефалография;",0],["инфракрасная спектрометрия;",0],["позитронная эмиссионная томография;",0],["магнитно-резонансная томография;",0],["все ответы правильные.",1]]},{"i":"2-180","s":2,"n":180,"q":"Уровень некоторых гормонов (кальцитонин, паратгормон, катехоламины) гипоталамус регулирует посредством ...","o":[["гипоталямо-гипофизарной системы;",0],["стриопалидарной системы;",0],["лимбической системы;",0],["симпатической нервной системы;",1],["все ответы правильные.",0]]},{"i":"2-181","s":2,"n":181,"q":"У человека неоцеребеллум преимущественно ...","o":[["повышает тонус скелетных и гладких мышц;",0],["обеспечивает эффективное взаимодействие мышц антагонистов;",1],["регулирует тонус гладких мышц;",0],["поддерживает артериальное давление;",0],["все ответы правильные.",0]]},{"i":"2-182","s":2,"n":182,"q":"Обонятельная луковица является частью ...","o":[["стриопаллидарной системы;",0],["вегетативной нервной системы;",0],["лимбической системы;",1],["неокортекса;",0],["все ответы правильные.",0]]},{"i":"2-183","s":2,"n":183,"q":"Правое полушарие головного мозга отличается от левого ...","o":[["преобладанием образного восприятия;",0],["преимущественно тормозным влиянием на поведение;",0],["более выраженными связями с лимбической системой;",0],["преобладанием афферентных функций;",0],["все ответы правильные.",1]]},{"i":"2-184","s":2,"n":184,"q":"С какой целью во время операции на кишечнике в брыжейку вводят новокаин?","o":[["чтобы заблокировать проведение по симпатическим нервам;",0],["чтобы снизить тонус гладких мышц;",0],["при раздражении кишечника возбуждается блуждающий нерв, что может вызвать остановку сердца;",1],["чтобы уменьшить отек тканей;",0],["все ответы правильные.",0]]},{"i":"2-185","s":2,"n":185,"q":"Какой участок коры головного мозга был травмирован, если человек ударился головой и у него «посыпались искры из глаз»?","o":[["височная кора;",0],["лобная кора;",0],["затылочная кора;",1],["лимбическая кора;",0],["все ответы правильные.",0]]},{"i":"2-186","s":2,"n":186,"q":"Как объяснить, что лекарственный препарат, который не влияет на активность коры головного мозга, тем не менее, вызвал выраженное снижение ее активности?","o":[["препарат активировал спинной мозг;",0],["препарат активировал возбуждающие участки ретикулярной формации;",0],["препарат инактивировал возбуждающие участки ретикулярной формации;",1],["препарат активировал гиппокамп;",0],["препарат возбудил гипоталамус.",0]]},{"i":"2-187","s":2,"n":187,"q":"В каких зонах больших полушарий произошла травма, если у человека-правши в результате травмы головного мозга нарушилась способность говорить и понимать речь?","o":[["в височной зоне коры справа;",0],["височной зоне коры слева;",1],["затылочной зоне коры справа;",0],["вентромедиальной коре слева;",0],["вентромедиальной коре справа.",0]]},{"i":"2-188","s":2,"n":188,"q":"Какой отдел головного мозга пострадал в результате травмы, если после травмы у больного возникли затруднения с выполнением хорошо усвоенных (автоматизированных) навыков?","o":[["мозжечок;",0],["стриапаллидарная система;",1],["продолговатый мозг;",0],["лобная кора справа;",0],["лобная кора слева.",0]]},{"i":"2-189","s":2,"n":189,"q":"Какая зона коры головного мозга повреждена, если в результате автокатастрофы человек утратил способность к письму?","o":[["вентромедиальная лобная кора слева;",0],["височная кора справа;",0],["задняя часть средней лобной извилины слева;",1],["вентролатеральная лобная кора справа;",0],["затылочная кора слева.",0]]},{"i":"2-190","s":2,"n":190,"q":"Где в коре головного мозга локализуется поражение, если пациент понимает слова, но сама речь крайне затруднена или даже невозможна?","o":[["левая нижняя лобная извилина;",1],["левая ангулярная извилина;",0],["левая верхняя височная извилина;",0],["левая средняя лобная извилина;",0],["левая верхняя лобная извилина.",0]]},{"i":"2-191","s":2,"n":191,"q":"Где расположен центр Вернике?","o":[["задняя треть нижней лобной извилины;",0],["задняя треть ангулярной извилины;",0],["задняя треть верхней височной извилины;",1],["задняя треть средней лобной извилины;",0],["задняя треть верхней лобной извилины.",0]]},{"i":"2-192","s":2,"n":192,"q":"Где расположен центр Брока?","o":[["в основании нижней лобной извилины;",1],["основании ангулярной извилины;",0],["основании верхней височной извилины;",0],["основании средней лобной извилины;",0],["основании верхней лобной извилины.",0]]},{"i":"2-193","s":2,"n":193,"q":"В каком из вариантов перечислены все типы вегетативных ганглиев, которые относятся к парасимпатическому отделу вегетативной нервной системы?","o":[["I, II;",0],["I, III;",0],["только III;",1],["I, II, III.",0]]},{"i":"2-194","s":2,"n":194,"q":"В каком из вариантов перечислены все типы вегетативных ганглиев, которые относятся к симпатическому отделу вегетативной нервной системы?","o":[["I, II, III;",0],["I, II;",1],["I, III;",0],["только III.",0]]},{"i":"2-195","s":2,"n":195,"q":"Трофическое действие симпатических нервов на скелетную мышцу было доказано в опыте ...","o":[["Введенского;",0],["Сеченова;",0],["Орбели – Гинецинского;",1],["Шеррингтона.",0]]},{"i":"2-196","s":2,"n":196,"q":"Какие виды суммации различают в нервных центрах?","o":[["полная и частичная;",0],["одновременная и полная;",0],["временная и пространственная;",1],["гладкая и зубчатая.",0]]},{"i":"2-197","s":2,"n":197,"q":"Каким веществом можно заблокировать тормозные клетки Реншоу?","o":[["атропином;",0],["стрихнином;",1],["ацетилхолином;",0],["гамма-аминомасляной кислотой (ГАМК).",0]]},{"i":"2-198","s":2,"n":198,"q":"Миотатические рефлексы — это ...","o":[["кожные рефлексы;",0],["надкостничные рефлексы;",0],["висцеромоторные рефлексы;",0],["рефлексы на растяжение мышцы.",1]]},{"i":"2-199","s":2,"n":199,"q":"Какая структура ЦНС отвечает за сочетанный нистагм глаз и головы?","o":[["спинной мозг;",0],["средний мозг;",1],["кора больших полушарий;",0],["гипоталамус.",0]]},{"i":"2-200","s":2,"n":200,"q":"Центры парасимпатической нервной системы расположены ...","o":[["в краниосакральных отделах ЦНС;",1],["шейном отделе спинного мозга;",0],["среднем и переднем мозге;",0],["тораколюмбальном отделе спинного мозга.",0]]},{"i":"2-201","s":2,"n":201,"q":"Какие из перечисленных клеток не входят в состав элементарного модуля коры головного мозга?","o":[["пирамидные клетки;",0],["звездчатые клетки;",0],["веретенообразные клетки;",0],["клетки глии;",0],["клетки зерен.",1]]},{"i":"2-202","s":2,"n":202,"q":"Что является синонимом термина «гиперколонка»?","o":[["элементарный модуль;",0],["микроколонка;",0],["макроколонка;",0],["модуль;",1],["все ответы правильные.",0]]},{"i":"2-203","s":2,"n":203,"q":"Совокупность всех структурно-функциональных связей нейронов, которая обеспечивает нормальное функционирование нервной системы, и есть ...","o":[["нейронная сеть;",0],["макроколонка;",0],["модуль;",0],["коннексон;",0],["коннектом.",1]]}]};</script>
+<script>(function () {
+  "use strict";
+
+  var DATA = window.__DATA__ || { sections: [], questions: [] };
+  var Q = DATA.questions;
+  var SEC = DATA.sections;
+  var byId = {};
+  Q.forEach(function (q) { byId[q.i] = q; });
+
+  var STORE = "phys-test-mistakes-v1";
+  var mistakes = {};
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (raw) JSON.parse(raw).forEach(function (id) { if (byId[id]) mistakes[id] = true; });
+  } catch (e) { /* localStorage недоступен — работаем без сохранения */ }
+
+  var LETTERS = ["а", "б", "в", "г", "д", "е", "ж", "з"];
+  var VIEWS = ["home", "quiz", "result", "reference"];
+
+  var state = {
+    view: "home",
+    lastView: "home",
+    list: [],
+    idx: 0,
+    answered: false,
+    score: 0,
+    results: [],
+    mode: "test",
+    order: "order",
+    section: "all",
+    current: null,
+    refBuilt: false
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function mistakeIds() { return Object.keys(mistakes); }
+  function mistakeCount() { return mistakeIds().length; }
+
+  function saveMistakes() {
+    try { localStorage.setItem(STORE, JSON.stringify(mistakeIds())); } catch (e) {}
+  }
+
+  function refreshMistakes() {
+    var n = mistakeCount();
+    $("mistakesBtn").hidden = n === 0;
+    $("mistakesCount").textContent = String(n);
+  }
+
+  function sectionTitle(id) {
+    for (var i = 0; i < SEC.length; i++) if (SEC[i].id === id) return SEC[i].title;
+    return "";
+  }
+
+  // ------------------------------------------------------------ навигация
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+
+  function syncTabs() {
+    var onRef = state.view === "reference";
+    tabs.forEach(function (t) {
+      var active = t.getAttribute("data-nav") === (onRef ? "reference" : "test");
+      t.setAttribute("aria-selected", String(active));
+      t.tabIndex = active ? 0 : -1;
+    });
+  }
+
+  function setView(v) {
+    if (VIEWS.indexOf(v) < 0) v = "home";
+    state.view = v;
+    VIEWS.forEach(function (name) { $("view-" + name).hidden = name !== v; });
+    document.body.setAttribute("data-view", v);
+    if (v !== "reference") state.lastView = v;
+    syncTabs();
+    window.scrollTo(0, 0);
+  }
+
+  function goHome() { setView("home"); refreshMistakes(); }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () {
+      if (t.getAttribute("data-nav") === "reference") {
+        buildReference();
+        setView("reference");
+      } else {
+        setView(state.lastView || "home");
+      }
+    });
+    t.addEventListener("keydown", function (e) {
+      var n = tabs.length, idx = i;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") idx = (i + 1) % n;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") idx = (i - 1 + n) % n;
+      else if (e.key === "Home") idx = 0;
+      else if (e.key === "End") idx = n - 1;
+      else return;
+      e.preventDefault();
+      tabs[idx].focus();
+      tabs[idx].click();
+    });
+  });
+
+  $("brandHome").addEventListener("click", goHome);
+
+  // ------------------------------------------------------------ главная
+  function buildHome() {
+    var html = "";
+    html += '<label class="choice"><input type="radio" name="section" value="all" checked>' +
+      '<span class="choice-mark" aria-hidden="true"></span>' +
+      '<span class="choice-text">Все разделы</span>' +
+      '<span class="choice-hint">' + Q.length + "</span></label>";
+    SEC.forEach(function (s) {
+      html += '<label class="choice"><input type="radio" name="section" value="' + s.id + '">' +
+        '<span class="choice-mark" aria-hidden="true"></span>' +
+        '<span class="choice-text">' + esc(s.title) + "</span>" +
+        '<span class="choice-hint">' + s.count + "</span></label>";
+    });
+    $("sectionChoices").innerHTML = html;
+    refreshMistakes();
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  $("startBtn").addEventListener("click", function () {
+    var secEl = document.querySelector('input[name="section"]:checked');
+    var orderEl = document.querySelector('input[name="order"]:checked');
+    state.section = secEl ? secEl.value : "all";
+    state.order = orderEl ? orderEl.value : "order";
+    var list = Q.filter(function (q) {
+      return state.section === "all" || String(q.s) === state.section;
+    });
+    if (state.order === "shuffle") list = shuffle(list);
+    startSession(list, "test");
+  });
+
+  $("mistakesBtn").addEventListener("click", startMistakes);
+
+  function startMistakes() {
+    var list = Q.filter(function (q) { return mistakes[q.i]; });
+    if (!list.length) return;
+    startSession(list, "mistakes");
+  }
+
+  // ------------------------------------------------------------ вопрос
+  function startSession(list, mode) {
+    state.list = list;
+    state.idx = 0;
+    state.score = 0;
+    state.results = [];
+    state.mode = mode;
+    state.current = null;
+    renderQuestion();
+    setView("quiz");
+  }
+
+  function renderQuestion() {
+    var q = state.list[state.idx];
+    state.current = q;
+    state.answered = false;
+
+    $("quizMeta").textContent = "Раздел " + q.s + " · вопрос " + q.n +
+      (state.mode === "mistakes" ? " · работа над ошибками" : "");
+    updateQuizStatus();
+
+    var title = $("q-title");
+    title.textContent = q.q;
+
+    var wrap = $("options");
+    wrap.className = "options";
+    wrap.innerHTML = "";
+    q.o.forEach(function (opt, i) {
+      var label = document.createElement("label");
+      label.className = "opt";
+      label.innerHTML =
+        '<input type="radio" name="qopt" value="' + i + '">' +
+        '<span class="opt-mark" aria-hidden="true"></span>' +
+        '<span class="opt-letter" aria-hidden="true">' + LETTERS[i] + ")</span>" +
+        '<span class="opt-text">' + esc(opt[0]) + "</span>";
+      wrap.appendChild(label);
+    });
+
+    var fb = $("feedback");
+    fb.className = "feedback";
+    fb.textContent = "";
+
+    var btn = $("answerBtn");
+    btn.disabled = true;
+    btn.textContent = "Ответить";
+
+    title.focus({ preventScroll: true });
+  }
+
+  function updateQuizStatus() {
+    var pctDone = state.list.length ? state.idx / state.list.length * 100 : 0;
+    if (state.answered) pctDone = (state.idx + 1) / state.list.length * 100;
+    $("qFill").style.width = pctDone + "%";
+    $("quizStatus").textContent = "Вопрос " + (state.idx + 1) + " из " + state.list.length +
+      " · верно " + state.score;
+  }
+
+  $("options").addEventListener("change", function () {
+    if (state.answered) return;
+    $("answerBtn").disabled = false;
+  });
+
+  function judge() {
+    var q = state.current;
+    var wrap = $("options");
+    var sel = wrap.querySelector("input:checked");
+    if (!sel || state.answered) return;
+    var selIdx = Number(sel.value);
+    var correctIdx = 0;
+    q.o.forEach(function (o, i) { if (o[1] === 1) correctIdx = i; });
+
+    state.answered = true;
+    state.results.push({ id: q.i, sel: selIdx, cor: correctIdx });
+
+    var opts = wrap.querySelectorAll(".opt");
+    Array.prototype.forEach.call(opts, function (l, i) {
+      var input = l.querySelector("input");
+      input.disabled = true;
+      if (i === correctIdx) l.classList.add("is-correct");
+      if (i === selIdx && selIdx !== correctIdx) l.classList.add("is-wrong");
+    });
+    wrap.classList.add("is-judged");
+
+    var fb = $("feedback");
+    if (selIdx === correctIdx) {
+      state.score++;
+      fb.className = "feedback show ok";
+      fb.textContent = "Верно.";
+      if (state.mode === "mistakes") { delete mistakes[q.i]; saveMistakes(); }
+    } else {
+      fb.className = "feedback show err";
+      fb.innerHTML = "Неверно. Правильный ответ: <strong>" + esc(q.o[correctIdx][0]) + "</strong>";
+      mistakes[q.i] = true;
+      saveMistakes();
+    }
+    refreshMistakes();
+    updateQuizStatus();
+
+    $("answerBtn").textContent = state.idx === state.list.length - 1 ? "Показать результат" : "Далее";
+    $("answerBtn").focus({ preventScroll: true });
+  }
+
+  function nextQuestion() {
+    if (state.idx < state.list.length - 1) {
+      state.idx++;
+      renderQuestion();
+    } else {
+      finish();
+    }
+  }
+
+  $("answerBtn").addEventListener("click", function () {
+    if (!state.answered) judge();
+    else nextQuestion();
+  });
+
+  $("quitBtn").addEventListener("click", function () {
+    if (window.confirm("Прервать тестирование? Результат не будет показан.")) goHome();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (state.view !== "quiz") return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+
+    if (/^[1-8]$/.test(e.key) && !state.answered) {
+      var inputs = document.querySelectorAll("#options input");
+      var k = Number(e.key) - 1;
+      if (inputs[k] && !inputs[k].disabled) {
+        inputs[k].checked = true;
+        $("answerBtn").disabled = false;
+        e.preventDefault();
+      }
+      return;
+    }
+    if (e.key === "Enter" && e.target.tagName !== "BUTTON" && e.target.tagName !== "A") {
+      e.preventDefault();
+      if (state.answered) nextQuestion();
+      else if (!$("answerBtn").disabled) judge();
+    }
+  });
+
+  // ------------------------------------------------------------ результат
+  function finish() {
+    var total = state.list.length;
+    var answered = state.results.length;
+    var correct = 0;
+    state.results.forEach(function (r) { if (r.sel === r.cor) correct++; });
+    var wrong = answered - correct;
+    var pct = total ? Math.floor(correct / total * 100) : 0;
+
+    var grade, gradeText;
+    if (pct >= 90) { grade = "5"; gradeText = "отлично"; }
+    else if (pct >= 75) { grade = "4"; gradeText = "хорошо"; }
+    else if (pct >= 60) { grade = "3"; gradeText = "удовлетворительно"; }
+    else { grade = "2"; gradeText = "неудовлетворительно"; }
+
+    var dateStr = "";
+    try {
+      dateStr = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
+    } catch (e) {}
+
+    var modeLabel = state.mode === "mistakes" ? "работа над ошибками" : "тестирование";
+    var secLabel = state.section === "all" || state.mode === "mistakes"
+      ? (state.mode === "mistakes" ? "Вопросы с ошибками" : "Все разделы")
+      : sectionTitle(Number(state.section));
+
+    $("resMeta").textContent = "Результат · " + modeLabel + " · " + dateStr;
+    $("resPct").textContent = pct + "%";
+    $("resLine").textContent = "Верно " + correct + " из " + total + " · оценка " + grade + " (" + gradeText + ")";
+
+    var rows = [
+      ["Раздел", secLabel],
+      ["Всего вопросов", String(total)],
+      ["Верно", String(correct)],
+      ["Неверно", String(wrong)]
+    ];
+    if (answered < total) rows.push(["Без ответа", String(total - answered)]);
+    rows.push(["Процент выполнения", pct + "%"]);
+    rows.push(["Оценка", grade + " · " + gradeText]);
+
+    var tb = $("resTable").querySelector("tbody");
+    tb.innerHTML = rows.map(function (r) {
+      return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td></tr>";
+    }).join("");
+
+    var wrongRes = state.results.filter(function (r) { return r.sel !== r.cor; });
+    var wb = $("resWrong");
+    if (wrongRes.length) {
+      var items = wrongRes.map(function (r) {
+        var q = byId[r.id];
+        return '<li class="wrong-item">' +
+          '<p class="doc-label">Раздел ' + q.s + " · вопрос " + q.n + "</p>" +
+          "<h3>" + esc(q.q) + "</h3>" +
+          '<p class="ans-bad">Ваш ответ: ' + esc(q.o[r.sel][0]) + "</p>" +
+          '<p class="ans-ok">Правильный ответ: ' + esc(q.o[r.cor][0]) + "</p>" +
+          "</li>";
+      }).join("");
+      wb.innerHTML = "<h2>Разбор ошибок</h2><ul class=\"wrong-list\">" + items + "</ul>";
+    } else {
+      wb.innerHTML = "";
+    }
+
+    var n = mistakeCount();
+    $("resMistakesBtn").hidden = n === 0;
+    $("resMistakesBtn").textContent = "Работа над ошибками (" + n + ")";
+
+    setView("result");
+    $("res-title").focus({ preventScroll: true });
+  }
+
+  $("retryBtn").addEventListener("click", function () {
+    if (!state.list.length) return;
+    var list = state.list.slice();
+    if (state.mode === "test" && state.order === "shuffle") list = shuffle(list);
+    startSession(list, state.mode);
+  });
+  $("resMistakesBtn").addEventListener("click", startMistakes);
+  $("resHomeBtn").addEventListener("click", goHome);
+
+  // ------------------------------------------------------------ справочник
+  function normalize(s) {
+    return String(s).toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
+  }
+
+  function buildReference() {
+    if (state.refBuilt) return;
+    state.refBuilt = true;
+
+    var sel = $("refSection");
+    var opts = '<option value="all">Все разделы (' + Q.length + ")</option>";
+    SEC.forEach(function (s) {
+      opts += '<option value="' + s.id + '">Раздел ' + s.id + ". " + esc(s.title) + " (" + s.count + ")</option>";
+    });
+    sel.innerHTML = opts;
+
+    var html = Q.map(function (q) {
+      var search = normalize(q.q + " " + q.o.map(function (o) { return o[0]; }).join(" "));
+      var lis = q.o.map(function (o) {
+        if (o[1] === 1) {
+          return '<li class="ok"><span class="tick" aria-hidden="true">✓</span><span>' + esc(o[0]) + "</span></li>";
+        }
+        return '<li><span class="tick" aria-hidden="true"></span><span>' + esc(o[0]) + "</span></li>";
+      }).join("");
+      return '<article class="ref-item" data-s="' + q.s + '" data-search="' + esc(search) + '">' +
+        '<p class="ref-num">Раздел ' + q.s + " · вопрос " + q.n + "</p>" +
+        "<h2>" + esc(q.q) + "</h2>" +
+        '<ul class="ref-opts">' + lis + "</ul>" +
+        "</article>";
+    }).join("");
+    $("refList").innerHTML = html + '<p class="ref-empty" id="refEmpty" hidden>Ничего не найдено. Измените запрос или выберите другой раздел.</p>';
+
+    var timer = null;
+    function applyFilter() {
+      var query = normalize($("refSearch").value);
+      var sec = $("refSection").value;
+      var items = $("refList").querySelectorAll(".ref-item");
+      var shown = 0;
+      Array.prototype.forEach.call(items, function (el) {
+        var okSec = sec === "all" || el.getAttribute("data-s") === sec;
+        var okQuery = !query || el.getAttribute("data-search").indexOf(query) !== -1;
+        var show = okSec && okQuery;
+        el.hidden = !show;
+        if (show) shown++;
+      });
+      $("refCount").textContent = "Показано " + shown + " из " + Q.length;
+      $("refEmpty").hidden = shown !== 0;
+    }
+
+    $("refSearch").addEventListener("input", function () {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(applyFilter, 120);
+    });
+    $("refSection").addEventListener("change", applyFilter);
+    applyFilter();
+  }
+
+  // ------------------------------------------------------------ старт
+  buildHome();
+  setView("home");
+})();
+</script>
+</body>
+</html>

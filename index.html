@@ -383,6 +383,22 @@ main:focus{outline:none}
         </fieldset>
 
         <fieldset class="field">
+          <legend>Количество вопросов</legend>
+          <div class="choices choices-row">
+            <label class="choice">
+              <input type="radio" name="count" value="all" checked>
+              <span class="choice-mark" aria-hidden="true"></span>
+              <span class="choice-text">Весь блок</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="count" value="45">
+              <span class="choice-mark" aria-hidden="true"></span>
+              <span class="choice-text">45 случайных</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
           <legend>Порядок вопросов</legend>
           <div class="choices choices-row">
             <label class="choice">
@@ -491,6 +507,7 @@ main:focus{outline:none}
 
   var LETTERS = ["а", "б", "в", "г", "д", "е", "ж", "з"];
   var VIEWS = ["home", "quiz", "result", "reference"];
+  var QUICK_COUNT = 45;
 
   var state = {
     view: "home",
@@ -504,6 +521,7 @@ main:focus{outline:none}
     order: "order",
     section: "all",
     range: "all",
+    count: "all",
     current: null,
     refBuilt: false
   };
@@ -641,8 +659,17 @@ main:focus{outline:none}
     state.order = orderEl ? orderEl.value : "order";
     var rangeEl = $("rangeSelect");
     state.range = rangeEl ? rangeEl.value : "all";
+    var countEl = document.querySelector('input[name="count"]:checked');
+    state.count = countEl ? countEl.value : "all";
     var list = sliceRange(sectionPool(state.section), state.range);
-    if (state.order === "shuffle") list = shuffle(list);
+    if (state.count !== "all") {
+      list = shuffle(list).slice(0, QUICK_COUNT);
+      if (state.order !== "shuffle") {
+        list.sort(function (a, b) { return a.s - b.s || a.n - b.n; });
+      }
+    } else if (state.order === "shuffle") {
+      list = shuffle(list);
+    }
     startSession(list, "test");
   });
 
@@ -827,6 +854,7 @@ main:focus{outline:none}
         var rr = state.range.split("-");
         secLabel += ", вопросы " + rr[0] + "–" + rr[1];
       }
+      if (state.count && state.count !== "all") secLabel += ", случайная выборка";
     }
 
     $("resMeta").textContent = "Результат · " + modeLabel + " · " + dateStr;

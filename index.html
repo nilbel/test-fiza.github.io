@@ -157,12 +157,30 @@ main:focus{outline:none}
 
 .panel-actions{display:flex;flex-direction:column;gap:8px;margin-top:var(--space-5)}
 .select{
-  display:block;width:100%;height:42px;padding:0 10px;
-  border:1px solid var(--control-border);border-radius:var(--radius);
-  background:var(--surface);color:var(--text);font-size:15px;
-  cursor:pointer;text-overflow:ellipsis;
+  -webkit-appearance:none;
+  -moz-appearance:none;
+  appearance:none;
+  display:block;width:100%;height:42px;padding:0 38px 0 14px;
+  border:1px solid #cbd5e1;border-radius:6px;
+  background-color:#ffffff;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  background-size:12px 8px;
+  color:#0f172a;font-size:14.5px;line-height:1.2;text-overflow:ellipsis;
+  cursor:pointer;
+  transition:border-color .15s,box-shadow .15s;
 }
-.select:hover{border-color:var(--text-2)}
+.select::-ms-expand{display:none}
+.select:hover{border-color:#94a3b8;cursor:pointer}
+.select:focus{outline:none}
+.select:focus-visible{
+  outline:none;
+  border-color:#1e3a5f;
+  box-shadow:0 0 0 3px rgba(30,58,95,.12);
+}
+.select option{color:#0f172a;background:#ffffff}
+.panel .choice{border-radius:6px}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -282,8 +300,8 @@ main:focus{outline:none}
   height:38px;border:1px solid var(--border-strong);border-radius:var(--radius);
   background:var(--surface);padding:0 10px;font-size:14.5px;
 }
-.field-inline input{width:min(360px,72vw)}
-.field-inline select{width:280px;max-width:100%;text-overflow:ellipsis}
+.field-inline input{width:min(300px,72vw)}
+.field-inline select{width:360px;max-width:100%;text-overflow:ellipsis}
 .ref-count{margin-left:auto;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;padding-bottom:9px}
 .ref-list{display:flex;flex-direction:column}
 .ref-item{
@@ -294,12 +312,12 @@ main:focus{outline:none}
 .ref-num{font-size:12.5px;color:var(--muted);margin-bottom:4px;font-variant-numeric:tabular-nums}
 .ref-item h2{font-family:var(--font-serif);font-size:18px;font-weight:700;line-height:1.35;margin-bottom:8px}
 .ref-opts{list-style:none;display:flex;flex-direction:column;gap:4px}
-.ref-opts li{display:flex;gap:8px;font-size:14.5px;line-height:1.5;padding:3px 8px 3px 0;color:var(--text-2)}
+.ref-opts li{display:flex;gap:8px;font-size:14.5px;line-height:1.5;padding:4px 10px;color:var(--text-2);border-left:3px solid transparent;margin-left:-3px}
 .ref-opts li.ok{
   color:var(--success);font-weight:600;background:var(--success-bg);
-  border-left:3px solid var(--success);padding:4px 10px;margin-left:-3px;
+  border-left-color:var(--success);
 }
-.ref-opts .tick{flex:0 0 auto;font-weight:700}
+.ref-opts .tick{flex:0 0 12px;width:12px;font-weight:700}
 .ref-empty{padding:var(--space-6) 0;color:var(--muted);font-size:15px}
 
 /* ---------------------------------------------------------- адаптив */
@@ -475,7 +493,7 @@ main:focus{outline:none}
     <div class="ref-controls">
       <div class="field-inline">
         <label for="refSearch">Поиск</label>
-        <input type="search" id="refSearch" placeholder="Слово или фраза в вопросе или варианте…" autocomplete="off" spellcheck="false">
+        <input type="search" id="refSearch" placeholder="Поиск по вопросу или варианту…" autocomplete="off" spellcheck="false">
       </div>
       <div class="field-inline">
         <label for="refSection">Раздел</label>
@@ -526,7 +544,7 @@ main:focus{outline:none}
     refBuilt: false
   };
 
-  var RANGE_STEP = 20;
+  var RANGE_STEP = 40;
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -698,7 +716,7 @@ main:focus{outline:none}
     state.current = q;
     state.answered = false;
 
-    $("quizMeta").textContent = "Раздел " + q.s + " · вопрос " + q.n +
+    $("quizMeta").textContent = "Раздел " + q.s + " · № " + q.n + " в сборнике" +
       (state.mode === "mistakes" ? " · работа над ошибками" : "");
     updateQuizStatus();
 
